@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rocklanone.github.io/rl1-radio/sitemap.xml
