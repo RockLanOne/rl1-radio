@@ -47,6 +47,13 @@
   .section-lede{color:var(--muted);max-width:760px;margin-bottom:22px}
   .playerbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px;max-width:760px;margin:0 auto}
   .historybox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px}
+  .rrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+  .rrow:last-child{border-bottom:none}
+  .rrow img{width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--border);flex:none}
+  .rrow .rt{font-weight:600;line-height:1.25}
+  .rrow .ra{color:var(--muted);font-size:.9rem}
+  .rrow .rtime{margin-left:auto;color:var(--muted);font-size:.82rem;white-space:nowrap}
+  .rempty{color:var(--muted)}
   .wall{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media(max-width:900px){.wall{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.wall{grid-template-columns:1fr}}
@@ -109,9 +116,9 @@ gtag('config', 'G-S6EWVGB5CL');
 
 <section>
   <div class="wrap">
-    <h2>Last 20 Songs <span class="accent">Played</span></h2>
+    <h2>Last 10 Songs <span class="accent">Played</span></h2>
     <div class="historybox">
-      <script src="https://embed.radio.co/embed/sb1dbca814/history.js?l=20"></script>
+      <div id="rl1-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
     </div>
   </div>
 </section>
@@ -134,5 +141,39 @@ gtag('config', 'G-S6EWVGB5CL');
   </div>
 </footer>
 
+<script>
+(function(){
+  var HISTORY_URL = "https://public.radio.co/stations/sb1dbca814/history";
+  var recentEl = document.getElementById('rl1-recent');
+  var FALLBACK = "og-image.jpg";
+  function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
+  function splitTitle(full){
+    var title = full || "", artist = "";
+    if (title.indexOf(" - ") > 0) { var parts = title.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+    return { title: title, artist: artist };
+  }
+  function render(tracks){
+    if (!recentEl) return;
+    if (!tracks.length) { recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>'; return; }
+    var html = "";
+    tracks.slice(0, 10).forEach(function(t){
+      var st = splitTitle(t.title);
+      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="">'
+        + '<div><div class="rt">' + esc(st.title) + '</div><div class="ra">' + esc(st.artist) + '</div></div>'
+        + '<div class="rtime">' + esc(fmtTime(t.start_time)) + '</div></div>';
+    });
+    recentEl.innerHTML = html;
+  }
+  function poll(){
+    fetch(HISTORY_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){ if (data && Array.isArray(data.tracks)) render(data.tracks); })
+      .catch(function(){});
+  }
+  poll();
+  setInterval(poll, 30000);
+})();
+</script>
 </body>
 </html>
