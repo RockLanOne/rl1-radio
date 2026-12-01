@@ -69,6 +69,21 @@
   .section-lede{color:var(--muted);max-width:760px;margin-bottom:22px}
   .playerbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px;max-width:760px;margin:0 auto}
   .historybox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px}
+  .livebadge{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .pbrand{font-size:1.3rem;font-weight:700;letter-spacing:.04em;margin-top:14px}
+  .ptag{color:var(--muted);font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}
+  .npwrap{display:flex;align-items:center;gap:24px;justify-content:center;margin:24px 0 6px;text-align:left}
+  .npcover{width:500px;height:500px;max-width:100%;border-radius:12px;border:1px solid var(--border);object-fit:cover;background:var(--surface2);flex:none}
+  .npmeta{min-width:0}
+  .nplabel{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
+  .nptitle{font-size:1.7rem;font-weight:700;line-height:1.2}
+  .npartist{color:var(--muted);font-size:1.05rem;margin-top:4px}
+  .playbtn{width:66px;height:66px;border-radius:50%;border:none;background:var(--accent);color:#fff;font-size:1.35rem;cursor:pointer;margin-top:16px}
+  .playbtn:hover{background:var(--accent2)}
+  .playerstatus{color:var(--muted);font-size:.9rem;margin-top:10px}
+  .recent{max-width:640px;margin:24px auto 0;text-align:left}
+  .recent h3{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px;text-align:center}
+  @media(max-width:560px){.npwrap{flex-direction:column;text-align:center}.npmeta{text-align:center}.npcover{width:min(320px,100%);height:auto;aspect-ratio:1/1}}
   .rrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
   .rrow:last-child{border-bottom:none}
   .rrow img{width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--border);flex:none}
@@ -142,17 +157,24 @@ gtag('config', 'G-S6EWVGB5CL');
     <h2>Listen <span class="accent">Live</span></h2>
     <p class="section-lede" style="margin-left:auto;margin-right:auto">Press play and you are locked in. RockLan One Radio streams around the clock, blending today&#8217;s biggest hits with curated Hip-Hop, R&amp;B, Dance, and trending favorites.</p>
     <div class="playerbox">
-      <script src="https://embed.radio.co/player/161dd45.js"></script>
-    </div>
-  </div>
-</section>
-
-<section id="recent">
-  <div class="wrap">
-    <h2>Last 10 Songs <span class="accent">Played</span></h2>
-    <p class="section-lede">What just ran on RockLan One Radio, updated live from the station.</p>
-    <div class="historybox">
-      <div id="rl1-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
+      <span class="livebadge">Live</span>
+      <p class="pbrand">RockLan One Radio</p>
+      <p class="ptag">The Foundation Of The New Industry</p>
+      <div class="npwrap">
+        <img class="npcover" id="rl1-cover" src="og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio">
+        <div class="npmeta">
+          <p class="nplabel">Now Playing</p>
+          <p class="nptitle" id="rl1-title">RockLan One Radio</p>
+          <p class="npartist" id="rl1-artist">The Foundation Of The New Industry</p>
+        </div>
+      </div>
+      <button class="playbtn" id="rl1-play" aria-label="Play RockLan One Radio live stream">&#9654;</button>
+      <p class="playerstatus" id="rl1-status">Press play to listen live</p>
+      <audio id="rl1-audio" preload="none"></audio>
+      <div class="recent">
+        <h3>Recently Played</h3>
+        <div id="rl1-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -259,6 +281,60 @@ gtag('config', 'G-S6EWVGB5CL');
   }
   poll();
   setInterval(poll, 30000);
+})();
+</script>
+<script>
+(function(){
+  var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
+  var audio = document.getElementById('rl1-audio');
+  var btn = document.getElementById('rl1-play');
+  var status = document.getElementById('rl1-status');
+  var playing = false;
+  function setUi(){
+    btn.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
+    btn.setAttribute('aria-label', playing ? 'Stop RockLan One Radio live stream' : 'Play RockLan One Radio live stream');
+    status.textContent = playing ? 'Live now: RockLan One Radio' : 'Press play to listen live';
+  }
+  btn.addEventListener('click', function(){
+    if(!playing){
+      audio.src = streamUrl;
+      audio.load();
+      var p = audio.play();
+      if(p && p.catch){ p.catch(function(){ status.textContent = 'The stream could not start. Try again in a moment.'; }); }
+    } else {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+  });
+  audio.addEventListener('playing', function(){ playing = true; setUi(); });
+  audio.addEventListener('pause', function(){ playing = false; setUi(); });
+  audio.addEventListener('error', function(){ if(playing){ status.textContent = 'The stream dropped. Press play to reconnect.'; } playing = false; setUi(); });
+  setUi();
+  var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
+  var coverEl = document.getElementById('rl1-cover');
+  var titleEl = document.getElementById('rl1-title');
+  var artistEl = document.getElementById('rl1-artist');
+  function splitTitle(full){
+    var title = full || "", artist = "";
+    if (title.indexOf(" - ") > 0) { var parts = title.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+    return { title: title, artist: artist };
+  }
+  function poll(){
+    fetch(NP_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var ct = data && data.current_track;
+        if (!ct || !ct.title) return;
+        var st = splitTitle(ct.title);
+        if (titleEl) titleEl.textContent = st.title;
+        if (artistEl) artistEl.textContent = ct.artist || st.artist;
+        if (coverEl) coverEl.setAttribute('src', ct.artwork_url_large || ct.artwork_url || "og-image.jpg");
+      })
+      .catch(function(){});
+  }
+  poll();
+  setInterval(poll, 20000);
 })();
 </script>
 </body>
