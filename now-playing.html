@@ -50,6 +50,18 @@
   .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);margin-left:10px}
   footer{border-top:1px solid var(--border);padding:36px 24px;text-align:center;color:var(--muted);font-size:.9rem}
   footer .tag{color:var(--gold);letter-spacing:1px}
+
+  .recentwrap{max-width:1080px;margin:0 auto;padding:0 24px 8px}
+  .recentwrap h2{font-size:clamp(1.6rem,4vw,2.2rem);line-height:1.1;letter-spacing:.02em;text-transform:uppercase;text-align:center;margin-bottom:18px}
+  .recentwrap h2 .accent{color:var(--gold)}
+  .historybox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:26px}
+  .rrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
+  .rrow:last-child{border-bottom:none}
+  .rrow img{width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--border);flex:none}
+  .rrow .rt{font-weight:600;line-height:1.25}
+  .rrow .ra{color:var(--muted);font-size:.9rem}
+  .rrow .rtime{margin-left:auto;color:var(--muted);font-size:.82rem;white-space:nowrap}
+  .rempty{color:var(--muted)}
   @media(max-width:900px){.wall{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:560px){.wall{grid-template-columns:1fr}}
 </style>
@@ -190,6 +202,13 @@ gtag('config', 'G-S6EWVGB5CL');
   </figure>
 </div>
 
+<div class="recentwrap">
+  <h2>Last 10 Songs <span class="accent">Played</span></h2>
+  <div class="historybox">
+    <div id="rl1-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
+  </div>
+</div>
+
 <div class="cta">
   <a class="btn" href="submit-your-music.html">Get Your Music Played</a>
   <a class="btn ghost" href="index.html#listen">Listen Live</a>
@@ -200,5 +219,39 @@ gtag('config', 'G-S6EWVGB5CL');
   <p>ROCKLAN ONE RADIO (RL1 RADIO)</p>
   <p style="margin-top:8px">E: <a href="mailto:Info@RL1Radio.com">Info@RL1Radio.com</a> · IG: <a href="https://www.instagram.com/rl1radio" target="_blank" rel="noopener">@RL1Radio</a> · W: <a href="https://www.rl1radio.com">www.RL1Radio.com</a></p>
 </footer>
+<script>
+(function(){
+  var HISTORY_URL = "https://public.radio.co/stations/sb1dbca814/history";
+  var recentEl = document.getElementById('rl1-recent');
+  var FALLBACK = "og-image.jpg";
+  function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
+  function splitTitle(full){
+    var title = full || "", artist = "";
+    if (title.indexOf(" - ") > 0) { var parts = title.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+    return { title: title, artist: artist };
+  }
+  function render(tracks){
+    if (!recentEl) return;
+    if (!tracks.length) { recentEl.innerHTML = '<p class="rempty">The last songs on the station will appear here as they play.</p>'; return; }
+    var html = "";
+    tracks.slice(0, 10).forEach(function(t){
+      var st = splitTitle(t.title);
+      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="">'
+        + '<div><div class="rt">' + esc(st.title) + '</div><div class="ra">' + esc(st.artist) + '</div></div>'
+        + '<div class="rtime">' + esc(fmtTime(t.start_time)) + '</div></div>';
+    });
+    recentEl.innerHTML = html;
+  }
+  function poll(){
+    fetch(HISTORY_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){ if (data && Array.isArray(data.tracks)) render(data.tracks); })
+      .catch(function(){});
+  }
+  poll();
+  setInterval(poll, 30000);
+})();
+</script>
 </body>
 </html>
