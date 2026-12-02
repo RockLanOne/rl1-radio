@@ -149,5 +149,79 @@ gtag('config', 'G-S6EWVGB5CL');
   </div>
 </footer>
 
+<!-- RL1 persistent mini player -->
+<style>
+  body{padding-bottom:78px}
+  #rl1-mini{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,8,10,.97);border-top:2px solid #d21f3c;display:flex;align-items:center;gap:12px;padding:10px 16px;font-family:inherit}
+  #rl1-mini-cover{width:46px;height:46px;border-radius:6px;object-fit:cover;background:#1a1a1e;flex:none}
+  #rl1-mini-play{width:46px;height:46px;border-radius:50%;border:none;background:#d21f3c;color:#fff;font-size:17px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+  #rl1-mini-play:hover{background:#b51630}
+  #rl1-mini-meta{min-width:0;flex:1}
+  #rl1-mini-station{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e3c98a;white-space:nowrap}
+  #rl1-mini-station .live{display:inline-block;background:#d21f3c;color:#fff;border-radius:3px;padding:1px 6px;margin-right:7px;letter-spacing:.14em}
+  #rl1-mini-track{margin:1px 0 0;font-size:.95rem;color:#f5f0ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rl1-mini-track .artist{color:#c9bcb4}
+  @media (max-width:560px){ #rl1-mini-track{font-size:.88rem} #rl1-mini{padding:9px 12px;gap:10px} }
+</style>
+<div id="rl1-mini" role="region" aria-label="RockLan One Radio player">
+  <button id="rl1-mini-play" aria-label="Play RockLan One Radio live stream">&#9654;</button>
+  <img id="rl1-mini-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio">
+  <div id="rl1-mini-meta">
+    <p id="rl1-mini-station"><span class="live">Live</span>RockLan One Radio</p>
+    <p id="rl1-mini-track">Press play to listen live</p>
+  </div>
+  <audio id="rl1-mini-audio" preload="none"></audio>
+</div>
+<script>
+(function(){
+  var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
+  var mainAudio = document.getElementById('rl1-audio');
+  var audio = mainAudio || document.getElementById('rl1-mini-audio');
+  var btn = document.getElementById('rl1-mini-play');
+  var trackEl = document.getElementById('rl1-mini-track');
+  var coverEl = document.getElementById('rl1-mini-cover');
+  var playing = false;
+  function setUi(){
+    btn.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
+    btn.setAttribute('aria-label', playing ? 'Stop RockLan One Radio live stream' : 'Play RockLan One Radio live stream');
+  }
+  btn.addEventListener('click', function(){
+    if(!playing){
+      audio.src = streamUrl;
+      audio.load();
+      var p = audio.play();
+      if(p && p.catch){ p.catch(function(){ trackEl.textContent = 'The stream could not start. Try again in a moment.'; }); }
+    } else {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+  });
+  audio.addEventListener('playing', function(){ playing = true; setUi(); });
+  audio.addEventListener('pause', function(){ playing = false; setUi(); });
+  audio.addEventListener('error', function(){ if(playing){ trackEl.textContent = 'The stream dropped. Press play to reconnect.'; } playing = false; setUi(); });
+  setUi();
+  var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
+  function poll(){
+    fetch(NP_URL, {cache: "no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        var ct = data && data.current_track;
+        if (!ct || !ct.title) return;
+        var full = ct.title, title = full, artist = ct.artist || "";
+        if (!artist && full.indexOf(" - ") > 0) { var parts = full.split(" - "); artist = parts.shift(); title = parts.join(" - "); }
+        trackEl.innerHTML = "";
+        var t = document.createElement('span'); t.textContent = title;
+        trackEl.appendChild(t);
+        if (artist) { var a = document.createElement('span'); a.className = 'artist'; a.textContent = ' · ' + artist; trackEl.appendChild(a); }
+        var art = ct.artwork_url || ct.artwork_url_large;
+        if (art) coverEl.setAttribute('src', art);
+      })
+      .catch(function(){});
+  }
+  poll();
+  setInterval(poll, 20000);
+})();
+</script>
 </body>
 </html>
