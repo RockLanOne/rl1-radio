@@ -186,31 +186,31 @@ gtag('config', 'G-S6EWVGB5CL');
 <script>
 (function(){
   var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
-  var mainAudio = document.getElementById('rl1-audio');
-  var audio = mainAudio || document.getElementById('rl1-mini-audio');
+  var audio = document.getElementById('rl1-audio') || document.getElementById('rl1-mini-audio');
   var btn = document.getElementById('rl1-mini-play');
   var trackEl = document.getElementById('rl1-mini-track');
   var coverEl = document.getElementById('rl1-mini-cover');
-  var playing = false;
   function setUi(){
-    btn.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
-    btn.setAttribute('aria-label', playing ? 'Stop RockLan One Radio live stream' : 'Play RockLan One Radio live stream');
+    var isPlaying = !audio.paused && !audio.ended;
+    btn.innerHTML = isPlaying ? '&#10073;&#10073;' : '&#9654;';
+    btn.setAttribute('aria-label', isPlaying ? 'Stop RockLan One Radio live stream' : 'Play RockLan One Radio live stream');
   }
   btn.addEventListener('click', function(){
-    if(!playing){
-      audio.src = streamUrl;
+    if (audio.paused || audio.ended) {
+      if (!audio.getAttribute('src')) { audio.src = streamUrl; }
       audio.load();
       var p = audio.play();
-      if(p && p.catch){ p.catch(function(){ trackEl.textContent = 'The stream could not start. Try again in a moment.'; }); }
+      if (p && p.catch) { p.catch(function(){ trackEl.textContent = 'The stream could not start. Try again in a moment.'; setUi(); }); }
     } else {
       audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
+      setTimeout(function(){
+        if (audio.paused) { audio.removeAttribute('src'); audio.load(); }
+        setUi();
+      }, 250);
     }
+    setUi();
   });
-  audio.addEventListener('playing', function(){ playing = true; setUi(); });
-  audio.addEventListener('pause', function(){ playing = false; setUi(); });
-  audio.addEventListener('error', function(){ if(playing){ trackEl.textContent = 'The stream dropped. Press play to reconnect.'; } playing = false; setUi(); });
+  ['playing','pause','ended','error'].forEach(function(ev){ audio.addEventListener(ev, setUi); });
   setUi();
   var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
   function poll(){
