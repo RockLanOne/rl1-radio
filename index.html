@@ -268,7 +268,7 @@ gtag('config', 'G-S6EWVGB5CL');
     var html = "";
     tracks.slice(0, 10).forEach(function(t){
       var st = splitTitle(t.title);
-      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="">'
+      html += '<div class="rrow"><img src="' + esc(t.artwork_url || FALLBACK) + '" alt="' + esc(t.title) + ' cover art">'
         + '<div><div class="rt">' + esc(st.title) + '</div><div class="ra">' + esc(st.artist) + '</div></div>'
         + '<div class="rtime">' + esc(fmtTime(t.start_time)) + '</div></div>';
     });
