@@ -12,11 +12,11 @@
 <meta property="og:title" content="Song Request | Request Music Now | RockLan One Radio | RL1 Radio">
 <meta property="og:description" content="Request music now on RockLan One Radio (RL1 Radio). Hear the last 20 songs played, request your favorite records, and get your music on RockLan One Radio.">
 <meta property="og:url" content="https://rl1radio.com/song-request.html">
-<meta property="og:image" content="https://rl1radio.com/og-image.jpg">
+<meta property="og:image" content="https://rl1radio.com/rocklan-one-radio-og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Song Request | Request Music Now | RockLan One Radio | RL1 Radio">
 <meta name="twitter:description" content="Request music now on RockLan One Radio (RL1 Radio). Hear the last 20 songs played, request your favorite records, and get your music on RockLan One Radio.">
-<meta name="twitter:image" content="https://rl1radio.com/og-image.jpg">
+<meta name="twitter:image" content="https://rl1radio.com/rocklan-one-radio-og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,6 +32,7 @@
   nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:10px}
   .brand{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none}
+  .brandlogo{height:46px;width:auto;display:block}
   .brand span{color:var(--accent)}
   .navlinks{display:flex;gap:18px;flex-wrap:wrap}
   .navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
@@ -85,11 +86,11 @@ gtag('config', 'G-S6EWVGB5CL');
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="index.html">RockLan One <span>Radio</span></a>
+    <a class="brand" href="index.html"><img class="brandlogo" src="img/rocklan-one-radio-rl1-logo.png" alt="RockLan One Radio"></a>
     <div class="navlinks">
       <a href="index.html#listen">Listen Live</a>
       <a href="schedule.html">Schedule</a>
-      <a href="now-playing.html">Now Playing</a>
+      <a href="now-playing.html">In Rotation</a>
       <a href="song-request.html">Song Request</a>
       <a href="submit-your-music.html">Get Your Music Played</a>
       <a href="more-details.html">More Details</a>
@@ -145,7 +146,7 @@ gtag('config', 'G-S6EWVGB5CL');
 (function(){
   var HISTORY_URL = "https://public.radio.co/stations/sb1dbca814/history";
   var recentEl = document.getElementById('rl1-recent');
-  var FALLBACK = "og-image.jpg";
+  var FALLBACK = "rocklan-one-radio-og-image.jpg";
   function esc(s){ return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function fmtTime(iso){ if (!iso) return ""; var d = new Date(iso); if (isNaN(d.getTime())) return ""; return d.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}); }
   function splitTitle(full){
