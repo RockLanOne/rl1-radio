@@ -462,5 +462,33 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
   setInterval(poll, 20000);
 })();
 </script>
+
+<script>
+(function(){
+  function paint(){
+    var inputs = document.querySelectorAll('.joincard .ml-form-embed input');
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      el.style.setProperty('background', '#1a1a1e', 'important');
+      el.style.setProperty('background-color', '#1a1a1e', 'important');
+      el.style.setProperty('border', '1px solid #33333c', 'important');
+      el.style.setProperty('color', '#f5f0ea', 'important');
+      el.style.setProperty('-webkit-text-fill-color', '#f5f0ea', 'important');
+    }
+    if (inputs.length && !document.getElementById('join-ph-style')) {
+      var wrap = document.querySelector('.joincard .ml-form-embedWrapper');
+      var anc = wrap;
+      while (anc && !anc.id) anc = anc.parentElement;
+      var sel = anc && anc.id ? '#' + anc.id + ' input::placeholder' : '.joincard input::placeholder';
+      var st = document.createElement('style');
+      st.id = 'join-ph-style';
+      st.textContent = sel + '{color:#8a7f72!important;-webkit-text-fill-color:#8a7f72!important}';
+      document.head.appendChild(st);
+    }
+  }
+  var ticks = 0;
+  var timer = setInterval(function(){ paint(); if (++ticks > 30) clearInterval(timer); }, 400);
+})();
+</script>
 </body>
 </html>
