@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rl1radio.com/</loc><lastmod>2026-11-27</lastmod><priority>1.0</priority></url>
-  <url><loc>https://rl1radio.com/now-playing.html</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://rl1radio.com/schedule.html</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://rl1radio.com/song-request.html</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://rl1radio.com/submit-your-music.html</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
-  <url><loc>https://rl1radio.com/more-details.html</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
-  <url><loc>https://rl1radio.com/contact.html</loc></url>
-  <url><loc>https://rl1radio.com/payment.html</loc><priority>0.9</priority></url>
+  <url><loc>https://www.rl1radio.com/</loc><lastmod>2026-11-27</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.rl1radio.com/now-playing</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.rl1radio.com/schedule</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.rl1radio.com/song-request</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.rl1radio.com/submit-your-music</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.rl1radio.com/more-details</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.rl1radio.com/contact</loc></url>
 </urlset>
