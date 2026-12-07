@@ -163,11 +163,28 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   data['_template'] = 'table';
   btn.disabled = true; btn.textContent = 'Submitting...';
   status.className = ''; status.style.display = 'none';
-  fetch('https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(data)
-  }).then(function (r) { return r.json(); }).then(function (j) {
+  function sendForm() {
+    var fd = new FormData();
+    Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+    return fetch('https://rocklan-forms.rocklanone.workers.dev/', {
+      method: 'POST',
+      body: fd,
+      headers: { 'Accept': 'application/json' }
+    }).then(function (r) {
+      if (!r.ok) { throw new Error('send failed'); }
+      return r.json();
+    }).then(function (j) {
+      if (String(j.success) !== 'true') { throw new Error('send failed'); }
+      return j;
+    }).catch(function () {
+      return fetch('https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); });
+    });
+  }
+  sendForm().then(function (j) {
     if (String(j.success) === 'true') {
       status.className = 'ok'; status.style.display = 'block';
       status.innerHTML = 'Thank you. Your submission has been received. Our programming team will review your record and follow up by email with your rotation dates. Once your dates are confirmed, complete your rotation payment here.<br><br><a href="payment.html" style="display:inline-block;background:#c8102e;color:#fff;padding:13px 30px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none">Complete Your Rotation</a>';
