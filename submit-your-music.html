@@ -178,11 +178,7 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
       if (String(j.success) !== 'true') { throw new Error('send failed'); }
       return j;
     }).catch(function () {
-      return fetch('https://formsubmit.co/ajax/4f7504b691d62027ee70b66e1d933682', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (r) { return r.json(); });
+      throw new Error('send failed');
     });
   }
   sendForm().then(function (j) {
