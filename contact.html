@@ -115,6 +115,7 @@ gtag('config', 'G-S6EWVGB5CL');
       <div class="field full"><label for="c-msg">Your Message <span class="req">*</span></label><textarea id="c-msg" name="Message" required></textarea></div>
     </div>
     <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
     <button class="btn" type="submit" id="submitBtn">Send Message</button>
     <div id="formStatus" role="status"></div>
     <p class="note">Prefer email? Reach the station directly at Info@RL1Radio.com. For music rotation submissions, use the Submit Your Music page so our programming team gets your full record details.</p>
@@ -253,5 +254,6 @@ document.getElementById('contactForm').addEventListener('submit', function (e) {
 })();
 </script>
 <script src="nav-persist.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
