@@ -198,7 +198,6 @@ gtag('config', 'G-S6EWVGB5CL');
       </div>
       <button class="playbtn" id="rl1-play" aria-label="Play RockLan One Radio live stream">&#9654;</button>
       <p class="playerstatus" id="rl1-status">Press play to listen live</p>
-      <audio id="rl1-audio" preload="none"></audio>
       <div class="recent">
         <h3>Recently Played</h3>
         <div id="rl1-recent"><p class="rempty">The last songs on the station will appear here as they play.</p></div>
@@ -439,21 +438,51 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
 <script>
 (function(){
   var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
-  var audio = document.getElementById('rl1-audio');
-  var btn = document.getElementById('rl1-play');
-  var status = document.getElementById('rl1-status');
+  /* Playback is owned by the persistent player bar. This section drives
+     the same #rl1-mini-audio element that lives inside #rl1-mini, so the
+     stream survives seamless page swaps and both players stay in sync.
+     That element sits later in the document than this script, so on first
+     load the binding waits for DOMContentLoaded; after a swap back home
+     the element is already in place and binds at once. The state
+     listeners attach only once per element (the __rl1BigSync flag) and
+     setUi looks the section controls up fresh on every call, so
+     re-running this script after a swap never double-binds a control. */
+  var audio = null;
   function setUi(){
+    if(!audio){ return; }
+    var btn = document.getElementById('rl1-play');
+    var status = document.getElementById('rl1-status');
+    if(!btn || !status){ return; }
     var playing = !audio.paused && !audio.ended;
     btn.innerHTML = playing ? '&#10073;&#10073;' : '&#9654;';
     btn.setAttribute('aria-label', playing ? 'Stop RockLan One Radio live stream' : 'Play RockLan One Radio live stream');
     status.textContent = playing ? 'Live now: RockLan One Radio' : 'Press play to listen live';
   }
+  function bindAudio(){
+    if(audio){ return true; }
+    audio = document.getElementById('rl1-mini-audio');
+    if(!audio){ return false; }
+    if(!audio.__rl1BigSync){
+      audio.__rl1BigSync = true;
+      ['playing','pause','ended'].forEach(function(ev){ audio.addEventListener(ev, setUi); });
+      audio.addEventListener('error', function(){
+        var status = document.getElementById('rl1-status');
+        if(!audio.paused && status){ status.textContent = 'The stream dropped. Press play to reconnect.'; }
+        setUi();
+      });
+    }
+    setUi();
+    return true;
+  }
+  var btn = document.getElementById('rl1-play');
   btn.addEventListener('click', function(){
+    if(!audio && !bindAudio()){ return; }
+    var status = document.getElementById('rl1-status');
     if(audio.paused || audio.ended){
       if(!audio.getAttribute('src')){ audio.src = streamUrl; }
       audio.load();
       var p = audio.play();
-      if(p && p.catch){ p.catch(function(){ status.textContent = 'The stream could not start. Try again in a moment.'; setUi(); }); }
+      if(p && p.catch){ p.catch(function(){ if(status){ status.textContent = 'The stream could not start. Try again in a moment.'; } setUi(); }); }
     } else {
       audio.pause();
       setTimeout(function(){
@@ -463,9 +492,7 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
     }
     setUi();
   });
-  ['playing','pause','ended'].forEach(function(ev){ audio.addEventListener(ev, setUi); });
-  audio.addEventListener('error', function(){ if(!audio.paused){ status.textContent = 'The stream dropped. Press play to reconnect.'; } setUi(); });
-  setUi();
+  if(!bindAudio()){ document.addEventListener('DOMContentLoaded', bindAudio); }
   var NP_URL = "https://public.radio.co/stations/sb1dbca814/status";
   var coverEl = document.getElementById('rl1-cover');
   var titleEl = document.getElementById('rl1-title');
@@ -578,7 +605,7 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
 <script>
 (function(){
   var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
-  var audio = document.getElementById('rl1-audio') || document.getElementById('rl1-mini-audio');
+  var audio = document.getElementById('rl1-mini-audio');
   var wrap = document.getElementById('rl1-mini');
   var btn = document.getElementById('rl1-mini-play');
   var trackEl = document.getElementById('rl1-mini-track');
