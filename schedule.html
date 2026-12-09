@@ -63,16 +63,6 @@
   footer{margin-top:64px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.95rem}
   footer a{color:var(--accent2);text-decoration:none}
   .tagline{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
-  .sched-days{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin:30px 0 14px}
-  .sched-days:first-of-type{margin-top:6px}
-  .sched-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  @media(max-width:640px){.sched-grid{grid-template-columns:1fr}}
-  .sched-block{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px}
-  .sched-block .sched-time{color:var(--muted);font-size:.92rem;font-weight:600;white-space:nowrap;min-width:118px}
-  .sched-block .sched-name{font-weight:700;font-size:1.02rem}
-  .sched-block .sched-onair{display:none;margin-left:auto;color:#e3c98a;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-  .sched-block.on{border-color:var(--accent);background:var(--surface2)}
-  .sched-block.on .sched-onair{display:inline-block}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <!-- Google tag (gtag.js) -->
@@ -113,7 +103,6 @@ gtag('config', 'G-S6EWVGB5CL');
       <a href="./#listen">Listen Live</a>
       <a href="schedule">Schedule</a>
       <a href="now-playing">In Rotation</a>
-      <a href="song-request">Song Request</a>
       <a href="submit-your-music">Get Your Music Played</a>
       <a href="more-details">More Details</a>
       <a href="contact">Contact Us</a>
@@ -149,35 +138,100 @@ gtag('config', 'G-S6EWVGB5CL');
   <div class="wrap">
     <h2>Full Week <span class="accent">Schedule</span></h2>
     <p class="section-lede">Every show, every day, in Eastern Time. The block on air right now is highlighted.</p>
-    <h3 class="sched-days">Monday to Friday</h3>
-    <div class="sched-grid">
-      <div class="sched-block" data-grid="wd" data-start="0" data-end="2"><span class="sched-time">12-2 AM</span><span class="sched-name">The RnB Experience</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="2" data-end="4"><span class="sched-time">2-4 AM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="4" data-end="6"><span class="sched-time">4-6 AM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="6" data-end="8"><span class="sched-time">6-8 AM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="8" data-end="10"><span class="sched-time">8-10 AM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="10" data-end="12"><span class="sched-time">10 AM-12 PM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="12" data-end="14"><span class="sched-time">12-2 PM</span><span class="sched-name">Beats And Lyrics Radio</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="14" data-end="16"><span class="sched-time">2-4 PM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="16" data-end="18"><span class="sched-time">4-6 PM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="18" data-end="20"><span class="sched-time">6-8 PM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="20" data-end="22"><span class="sched-time">8-10 PM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="wd" data-start="22" data-end="24"><span class="sched-time">10 PM-12 AM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
-    </div>
-    <h3 class="sched-days">Saturday to Sunday</h3>
-    <div class="sched-grid">
-      <div class="sched-block" data-grid="we" data-start="0" data-end="2"><span class="sched-time">12-2 AM</span><span class="sched-name">Beats And Lyrics Radio</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="2" data-end="4"><span class="sched-time">2-4 AM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="4" data-end="6"><span class="sched-time">4-6 AM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="6" data-end="8"><span class="sched-time">6-8 AM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="8" data-end="10"><span class="sched-time">8-10 AM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="10" data-end="12"><span class="sched-time">10 AM-12 PM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="12" data-end="14"><span class="sched-time">12-2 PM</span><span class="sched-name">The RnB Experience</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="14" data-end="16"><span class="sched-time">2-4 PM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="16" data-end="18"><span class="sched-time">4-6 PM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="18" data-end="20"><span class="sched-time">6-8 PM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="20" data-end="22"><span class="sched-time">8-10 PM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
-      <div class="sched-block" data-grid="we" data-start="22" data-end="24"><span class="sched-time">10 PM-12 AM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
+    <style>
+  .rl1s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:900px){.rl1s-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.rl1s-grid{grid-template-columns:1fr}}
+  .rl1s-card{background:#130b0e;border:1px solid rgba(255,255,255,.14);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .rl1s-card.rl1s-on{border-color:#d21f3c}
+  .rl1s-art{position:relative;aspect-ratio:1/1;overflow:hidden;background:#111}
+  .rl1s-art img{display:block;width:100%;height:100%;object-fit:cover}
+  .rl1s-onair{position:absolute;top:12px;left:12px;display:none;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:#d21f3c;color:#fff;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .rl1s-onair .rl1s-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:rl1spulse 1.2s ease-in-out infinite}
+  @keyframes rl1spulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .rl1s-card.rl1s-on .rl1s-onair{display:inline-flex}
+  .rl1s-body{padding:18px;display:flex;flex-direction:column;flex:1;text-align:left}
+  .rl1s-body h3{margin:0 0 8px;font-size:1.3rem;line-height:1.2}
+  .rl1s-times{margin:0 0 3px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#c9bcb4)}
+</style>
+    <div class="rl1s-grid">
+      <article class="rl1s-card" data-rl1-show="Priority Playlist">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-priority-playlist.jpg" alt="Priority Playlist artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>Priority Playlist</h3>
+          <p class="rl1s-times">Weekdays 6-8 AM and 6-8 PM</p>
+          <p class="rl1s-times">Weekends 8-10 AM and 8-10 PM</p>
+        </div>
+      </article>
+      <article class="rl1s-card" data-rl1-show="Hip-Hop Indie Nation">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-hiphop-indie-nation.jpg" alt="Hip-Hop Indie Nation artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>Hip-Hop Indie Nation</h3>
+          <p class="rl1s-times">Weekdays 10 AM-12 PM and 10 PM-12 AM</p>
+          <p class="rl1s-times">Weekends 6-8 AM and 6-8 PM</p>
+        </div>
+      </article>
+      <article class="rl1s-card" data-rl1-show="Worst Behavior Show">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-worst-behavior.jpg" alt="Worst Behavior Show artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>Worst Behavior Show</h3>
+          <p class="rl1s-times">Weekdays 8-10 AM and 8-10 PM</p>
+          <p class="rl1s-times">Weekends 10 AM-12 PM and 10 PM-12 AM</p>
+        </div>
+      </article>
+      <article class="rl1s-card" data-rl1-show="Beats And Lyrics Radio">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-beats-lyrics.jpg" alt="Beats And Lyrics Radio artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>Beats And Lyrics Radio</h3>
+          <p class="rl1s-times">Weekdays 12-2 PM</p>
+          <p class="rl1s-times">Weekends 12-2 AM</p>
+        </div>
+      </article>
+      <article class="rl1s-card" data-rl1-show="The RnB Experience">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-rnb-experience.jpg" alt="The RnB Experience artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>The RnB Experience</h3>
+          <p class="rl1s-times">Weekdays 12-2 AM</p>
+          <p class="rl1s-times">Weekends 12-2 PM</p>
+        </div>
+      </article>
+      <article class="rl1s-card" data-rl1-show="Bad Medicine Show">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-bad-medicine.jpg" alt="Bad Medicine Show artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>Bad Medicine Show</h3>
+          <p class="rl1s-times">Weekdays 4-6 AM and 4-6 PM</p>
+          <p class="rl1s-times">Weekends 2-4 AM and 2-4 PM</p>
+        </div>
+      </article>
+      <article class="rl1s-card" data-rl1-show="Upside Down Show">
+        <div class="rl1s-art">
+          <img src="img/rocklan-one-radio-show-upside-down.jpg" alt="Upside Down Show artwork">
+          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+        </div>
+        <div class="rl1s-body">
+          <h3>Upside Down Show</h3>
+          <p class="rl1s-times">Weekdays 2-4 AM and 2-4 PM</p>
+          <p class="rl1s-times">Weekends 4-6 AM and 4-6 PM</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -190,36 +244,6 @@ gtag('config', 'G-S6EWVGB5CL');
   </div>
 </footer>
 
-<script>
-(function(){
-  /* Highlight the schedule block on air right now, Eastern Time. Uses
-     the same ET computation as the player: weekday blocks carry
-     data-grid "wd" and weekend blocks data-grid "we", with 24 hour
-     start and end hours in data-start and data-end. */
-  function etParts(date){
-    var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" });
-    var parts = fmt.formatToParts(date);
-    var out = {};
-    for (var i = 0; i < parts.length; i++) out[parts[i].type] = parts[i].value;
-    var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-    var hour = parseInt(out.hour, 10) % 24;
-    return { day: dayMap[out.weekday], minutes: hour * 60 + parseInt(out.minute, 10) };
-  }
-  function refreshSchedule(){
-    var p = etParts(new Date());
-    var weekend = (p.day === 0 || p.day === 6);
-    var rows = document.querySelectorAll('.sched-block');
-    for (var i = 0; i < rows.length; i++) {
-      var isWe = rows[i].getAttribute('data-grid') === 'we';
-      var s = parseInt(rows[i].getAttribute('data-start'), 10) * 60;
-      var e = parseInt(rows[i].getAttribute('data-end'), 10) * 60;
-      rows[i].classList.toggle('on', isWe === weekend && p.minutes >= s && p.minutes < e);
-    }
-  }
-  refreshSchedule();
-  setInterval(refreshSchedule, 30000);
-})();
-</script>
 <!-- RL1 persistent player -->
 <style>
   body{padding-bottom:106px}
@@ -233,15 +257,14 @@ gtag('config', 'G-S6EWVGB5CL');
   #rl1-mini-track{margin:0;font-size:1rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #rl1-mini-track .artist{color:#c9bcb4;font-weight:400}
   .rl1p-showline{margin:3px 0 0;display:flex;align-items:center;gap:8px;font-size:.8rem;color:#c9bcb4;white-space:nowrap;overflow:hidden}
-  .rl1p-live{display:inline-flex;align-items:center;gap:6px;background:#d21f3c;color:#fff;border-radius:3px;padding:2px 7px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;flex:none}
-  .rl1p-live .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:rl1pulse 1.2s ease-in-out infinite}
+  .rl1p-dot{width:6px;height:6px;border-radius:50%;background:#d21f3c;animation:rl1pulse 1.2s ease-in-out infinite;flex:none}
   @keyframes rl1pulse{0%,100%{opacity:1}50%{opacity:.25}}
   .rl1p-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
   .rl1p-eq i{width:3px;height:100%;background:#e3c98a;transform-origin:bottom;transform:scaleY(.3)}
   #rl1-mini.rl1-playing .rl1p-eq i{animation:rl1eq 1s ease-in-out infinite}
-  .rl1p-eq i:nth-child(2){animation-delay:.25s}
-  .rl1p-eq i:nth-child(3){animation-delay:.5s}
-  .rl1p-eq i:nth-child(4){animation-delay:.12s}
+  #rl1-mini.rl1-playing .rl1p-eq i:nth-child(2){animation-delay:.25s}
+  #rl1-mini.rl1-playing .rl1p-eq i:nth-child(3){animation-delay:.5s}
+  #rl1-mini.rl1-playing .rl1p-eq i:nth-child(4){animation-delay:.12s}
   @keyframes rl1eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
   .rl1p-onair{color:#e3c98a;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;flex:none}
   #rl1-mini-show{color:#f5f0ea;font-weight:600;overflow:hidden;text-overflow:ellipsis}
@@ -286,7 +309,7 @@ gtag('config', 'G-S6EWVGB5CL');
     <img id="rl1-mini-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio">
     <div id="rl1-mini-meta">
       <p id="rl1-mini-track">Press play to listen live</p>
-      <p class="rl1p-showline"><span class="rl1p-live"><span class="dot"></span>Live</span><span class="rl1p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl1p-onair">On Air Now</span><span id="rl1-mini-show"></span></p>
+      <p class="rl1p-showline"><span class="rl1p-dot" aria-hidden="true"></span><span class="rl1p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl1p-onair">On Air Now</span><span id="rl1-mini-show"></span></p>
     </div>
     <button class="rl1p-btn" id="rl1-mini-sched" type="button" aria-expanded="false" aria-label="Today's Shows schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg><span class="lbl">Today's Shows</span></button>
     <button class="rl1p-btn" id="rl1-mini-volbtn" type="button" aria-expanded="false" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path class="rl1p-vol-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path class="rl1p-vol-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/><line class="rl1p-vol-x" x1="23" y1="9" x2="17" y2="15"/><line class="rl1p-vol-x" x1="17" y1="9" x2="23" y2="15"/></svg><span class="lbl">Volume</span></button>

@@ -86,7 +86,6 @@ gtag('config', 'G-S6EWVGB5CL');
       <a href="./#listen">Listen Live</a>
       <a href="schedule">Schedule</a>
       <a href="now-playing">In Rotation</a>
-      <a href="song-request">Song Request</a>
       <a href="submit-your-music">Get Your Music Played</a>
       <a href="more-details">More Details</a>
       <a href="contact">Contact Us</a>
@@ -209,15 +208,14 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   #rl1-mini-track{margin:0;font-size:1rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #rl1-mini-track .artist{color:#c9bcb4;font-weight:400}
   .rl1p-showline{margin:3px 0 0;display:flex;align-items:center;gap:8px;font-size:.8rem;color:#c9bcb4;white-space:nowrap;overflow:hidden}
-  .rl1p-live{display:inline-flex;align-items:center;gap:6px;background:#d21f3c;color:#fff;border-radius:3px;padding:2px 7px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;flex:none}
-  .rl1p-live .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:rl1pulse 1.2s ease-in-out infinite}
+  .rl1p-dot{width:6px;height:6px;border-radius:50%;background:#d21f3c;animation:rl1pulse 1.2s ease-in-out infinite;flex:none}
   @keyframes rl1pulse{0%,100%{opacity:1}50%{opacity:.25}}
   .rl1p-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
   .rl1p-eq i{width:3px;height:100%;background:#e3c98a;transform-origin:bottom;transform:scaleY(.3)}
   #rl1-mini.rl1-playing .rl1p-eq i{animation:rl1eq 1s ease-in-out infinite}
-  .rl1p-eq i:nth-child(2){animation-delay:.25s}
-  .rl1p-eq i:nth-child(3){animation-delay:.5s}
-  .rl1p-eq i:nth-child(4){animation-delay:.12s}
+  #rl1-mini.rl1-playing .rl1p-eq i:nth-child(2){animation-delay:.25s}
+  #rl1-mini.rl1-playing .rl1p-eq i:nth-child(3){animation-delay:.5s}
+  #rl1-mini.rl1-playing .rl1p-eq i:nth-child(4){animation-delay:.12s}
   @keyframes rl1eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
   .rl1p-onair{color:#e3c98a;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;flex:none}
   #rl1-mini-show{color:#f5f0ea;font-weight:600;overflow:hidden;text-overflow:ellipsis}
@@ -262,7 +260,7 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
     <img id="rl1-mini-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio">
     <div id="rl1-mini-meta">
       <p id="rl1-mini-track">Press play to listen live</p>
-      <p class="rl1p-showline"><span class="rl1p-live"><span class="dot"></span>Live</span><span class="rl1p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl1p-onair">On Air Now</span><span id="rl1-mini-show"></span></p>
+      <p class="rl1p-showline"><span class="rl1p-dot" aria-hidden="true"></span><span class="rl1p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl1p-onair">On Air Now</span><span id="rl1-mini-show"></span></p>
     </div>
     <button class="rl1p-btn" id="rl1-mini-sched" type="button" aria-expanded="false" aria-label="Today's Shows schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg><span class="lbl">Today's Shows</span></button>
     <button class="rl1p-btn" id="rl1-mini-volbtn" type="button" aria-expanded="false" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path class="rl1p-vol-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path class="rl1p-vol-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/><line class="rl1p-vol-x" x1="23" y1="9" x2="17" y2="15"/><line class="rl1p-vol-x" x1="17" y1="9" x2="23" y2="15"/></svg><span class="lbl">Volume</span></button>
