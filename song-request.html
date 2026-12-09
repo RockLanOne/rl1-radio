@@ -196,47 +196,119 @@ gtag('config', 'G-S6EWVGB5CL');
   setInterval(poll, 30000);
 })();
 </script>
-<!-- RL1 persistent mini player -->
+<!-- RL1 persistent player -->
 <style>
-  body{padding-bottom:78px}
-  #rl1-mini{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,8,10,.97);border-top:2px solid #d21f3c;display:flex;align-items:center;gap:12px;padding:10px 16px;font-family:inherit}
-  #rl1-mini-cover{width:46px;height:46px;border-radius:6px;object-fit:cover;background:#1a1a1e;flex:none}
-  #rl1-mini-play{width:46px;height:46px;border-radius:50%;border:none;background:#d21f3c;color:#fff;font-size:17px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+  body{padding-bottom:106px}
+  body:has(#rl1-mini.rl1-hidden){padding-bottom:0}
+  #rl1-mini{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(8,8,10,.97);border-top:2px solid #d21f3c;font-family:inherit}
+  .rl1p-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;max-width:1440px;margin:0 auto}
+  #rl1-mini-play{width:48px;height:48px;border-radius:50%;border:none;background:#d21f3c;color:#fff;font-size:17px;line-height:1;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
   #rl1-mini-play:hover{background:#b51630}
+  #rl1-mini-cover{width:52px;height:52px;border-radius:6px;object-fit:cover;background:#1a1a1e;flex:none}
   #rl1-mini-meta{min-width:0;flex:1}
-  #rl1-mini-station{margin:0;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e3c98a;white-space:nowrap}
-  #rl1-mini-station .live{display:inline-block;background:#d21f3c;color:#fff;border-radius:3px;padding:1px 6px;margin-right:7px;letter-spacing:.14em}
-  #rl1-mini-track{margin:1px 0 0;font-size:.95rem;color:#f5f0ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #rl1-mini-track .artist{color:#c9bcb4}
-  @media (max-width:560px){ #rl1-mini-track{font-size:.88rem} #rl1-mini{padding:9px 12px;gap:10px} }
+  #rl1-mini-track{margin:0;font-size:1rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #rl1-mini-track .artist{color:#c9bcb4;font-weight:400}
+  .rl1p-showline{margin:3px 0 0;display:flex;align-items:center;gap:8px;font-size:.8rem;color:#c9bcb4;white-space:nowrap;overflow:hidden}
+  .rl1p-live{display:inline-flex;align-items:center;gap:6px;background:#d21f3c;color:#fff;border-radius:3px;padding:2px 7px;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;flex:none}
+  .rl1p-live .dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:rl1pulse 1.2s ease-in-out infinite}
+  @keyframes rl1pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .rl1p-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px;flex:none}
+  .rl1p-eq i{width:3px;height:100%;background:#e3c98a;transform-origin:bottom;transform:scaleY(.3)}
+  #rl1-mini.rl1-playing .rl1p-eq i{animation:rl1eq 1s ease-in-out infinite}
+  .rl1p-eq i:nth-child(2){animation-delay:.25s}
+  .rl1p-eq i:nth-child(3){animation-delay:.5s}
+  .rl1p-eq i:nth-child(4){animation-delay:.12s}
+  @keyframes rl1eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+  .rl1p-onair{color:#e3c98a;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;flex:none}
+  #rl1-mini-show{color:#f5f0ea;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .rl1p-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid rgba(255,255,255,.35);color:#f5f0ea;border-radius:999px;padding:8px 13px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .rl1p-btn:hover{background:#fff;color:#000;border-color:#fff}
+  .rl1p-btn svg{width:15px;height:15px;flex:none}
+  .rl1p-pop{position:absolute;right:16px;bottom:calc(100% + 10px);width:min(380px,calc(100vw - 32px));max-height:min(60vh,480px);overflow-y:auto;background:#171216;border:1px solid rgba(255,255,255,.16);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:8px;display:none;z-index:1000;text-align:left}
+  .rl1p-pop.open{display:block}
+  .rl1p-pop h3{margin:10px 12px 8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#c9bcb4}
+  .rl1p-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#f5f0ea;cursor:pointer;font-family:inherit}
+  .rl1p-item:hover{background:rgba(255,255,255,.07)}
+  .rl1p-item.on{border-color:#d21f3c;background:rgba(255,255,255,.05)}
+  .rl1p-item img{width:44px;height:44px;border-radius:6px;object-fit:cover;flex:none}
+  .rl1p-item .nm{margin:0;font-size:.92rem;font-weight:700}
+  .rl1p-item .tm{margin:2px 0 0;font-size:.74rem;color:#c9bcb4;line-height:1.45}
+  .rl1p-item .st{margin-left:auto;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e3c98a;white-space:nowrap}
+  .rl1p-embed{display:block;width:calc(100% - 24px);margin:0 12px 6px;min-height:70px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:#0a0608;color:#e8e8e8;font-family:Menlo,Consolas,monospace;font-size:12px;line-height:1.5;resize:vertical}
+  .rl1p-share-row{display:flex;flex-direction:column;gap:6px;padding:4px}
+  .rl1p-share-row button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#f5f0ea;font-size:.92rem;font-weight:600;cursor:pointer;text-align:left;font-family:inherit}
+  .rl1p-share-row button:hover{background:rgba(255,255,255,.07)}
+  .rl1p-share-row .copied{color:#e3c98a;font-size:.8rem;font-weight:400;margin-left:auto}
+  #rl1-mini-tab{display:none;position:absolute;right:16px;bottom:12px;background:#d21f3c;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:.8rem;font-weight:800;letter-spacing:.08em;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  #rl1-mini.rl1-hidden{background:transparent;border-top:none}
+  #rl1-mini.rl1-hidden .rl1p-bar,#rl1-mini.rl1-hidden .rl1p-pop{display:none}
+  #rl1-mini.rl1-hidden #rl1-mini-tab{display:inline-flex;align-items:center;gap:7px}
+  @media (max-width:640px){
+    .rl1p-btn .lbl{display:none}
+    .rl1p-btn{padding:8px 10px}
+    .rl1p-onair{display:none}
+    #rl1-mini-cover{width:44px;height:44px}
+    #rl1-mini-track{font-size:.9rem}
+    .rl1p-bar{gap:9px;padding:9px 12px}
+  }
 </style>
 <div id="rl1-mini" role="region" aria-label="RockLan One Radio player">
-  <button id="rl1-mini-play" aria-label="Play RockLan One Radio live stream">&#9654;</button>
-  <img id="rl1-mini-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio">
-  <div id="rl1-mini-meta">
-    <p id="rl1-mini-station"><span class="live">Live</span>RockLan One Radio</p>
-    <p id="rl1-mini-track">Press play to listen live</p>
+  <div class="rl1p-bar">
+    <button id="rl1-mini-play" aria-label="Play RockLan One Radio live stream">&#9654;</button>
+    <img id="rl1-mini-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio">
+    <div id="rl1-mini-meta">
+      <p id="rl1-mini-track">Press play to listen live</p>
+      <p class="rl1p-showline"><span class="rl1p-live"><span class="dot"></span>Live</span><span class="rl1p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl1p-onair">On Air Now</span><span id="rl1-mini-show"></span></p>
+    </div>
+    <button class="rl1p-btn" id="rl1-mini-sched" type="button" aria-expanded="false" aria-label="Today's Shows schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg><span class="lbl">Today's Shows</span></button>
+    <button class="rl1p-btn" id="rl1-mini-sharebtn" type="button" aria-expanded="false" aria-label="Share RockLan One Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="lbl">Share</span></button>
+    <button class="rl1p-btn" id="rl1-mini-hide" type="button" aria-label="Hide player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span class="lbl">Hide</span></button>
   </div>
+  <div class="rl1p-pop" id="rl1-pop-sched" role="dialog" aria-label="Today's Shows">
+    <h3>Today's Shows</h3>
+    <div id="rl1-sched-list"></div>
+  </div>
+  <div class="rl1p-pop" id="rl1-pop-share" role="dialog" aria-label="Share RockLan One Radio">
+    <h3>Share</h3>
+    <textarea class="rl1p-embed" id="rl1-embed-code" readonly></textarea>
+    <div class="rl1p-share-row">
+      <button type="button" id="rl1-copy-embed">Copy Embed Code <span class="copied" id="rl1-copied-embed" hidden>Copied</span></button>
+      <button type="button" id="rl1-copy-link">Copy Link <span class="copied" id="rl1-copied-link" hidden>Copied</span></button>
+    </div>
+  </div>
+  <button id="rl1-mini-tab" type="button" aria-label="Show RockLan One Radio player">&#9654; RL1 Radio</button>
   <audio id="rl1-mini-audio" preload="none"></audio>
 </div>
 <script>
 (function(){
   var streamUrl = "https://s2.radio.co/sb1dbca814/listen";
   var audio = document.getElementById('rl1-audio') || document.getElementById('rl1-mini-audio');
+  var wrap = document.getElementById('rl1-mini');
   var btn = document.getElementById('rl1-mini-play');
   var trackEl = document.getElementById('rl1-mini-track');
   var coverEl = document.getElementById('rl1-mini-cover');
+  var showEl = document.getElementById('rl1-mini-show');
   function setUi(){
     var isPlaying = !audio.paused && !audio.ended;
     btn.innerHTML = isPlaying ? '&#10073;&#10073;' : '&#9654;';
     btn.setAttribute('aria-label', isPlaying ? 'Stop RockLan One Radio live stream' : 'Play RockLan One Radio live stream');
+    wrap.classList.toggle('rl1-playing', isPlaying);
   }
+  function playStream(){
+    if (!audio.getAttribute('src')) { audio.src = streamUrl; }
+    audio.load();
+    var p = audio.play();
+    if (p && p.catch) { p.catch(function(){ trackEl.textContent = 'The stream could not start. Try again in a moment.'; setUi(); }); }
+  }
+  function startLive(){
+    wrap.classList.remove('rl1-hidden');
+    if (audio.paused || audio.ended) { playStream(); }
+    setUi();
+  }
+  window.rl1PlayLive = startLive;
   btn.addEventListener('click', function(){
     if (audio.paused || audio.ended) {
-      if (!audio.getAttribute('src')) { audio.src = streamUrl; }
-      audio.load();
-      var p = audio.play();
-      if (p && p.catch) { p.catch(function(){ trackEl.textContent = 'The stream could not start. Try again in a moment.'; setUi(); }); }
+      playStream();
     } else {
       audio.pause();
       setTimeout(function(){
@@ -268,6 +340,146 @@ gtag('config', 'G-S6EWVGB5CL');
   }
   poll();
   setInterval(poll, 20000);
+
+  /* Show grid, Eastern Time. Blocks are 24 hour start and end hours,
+     flagged "wd" for the Monday to Friday grid and "we" for the
+     Saturday to Sunday grid. */
+  var SHOWS = [
+    { name: "Priority Playlist", art: "img/rocklan-one-radio-show-priority-playlist.jpg",
+      timesWd: "Weekdays 6-8 AM and 6-8 PM", timesWe: "Weekends 8-10 AM and 8-10 PM",
+      blocks: [ {d:"wd",s:6,e:8}, {d:"wd",s:18,e:20}, {d:"we",s:8,e:10}, {d:"we",s:20,e:22} ] },
+    { name: "Hip-Hop Indie Nation", art: "img/rocklan-one-radio-show-hiphop-indie-nation.jpg",
+      timesWd: "Weekdays 10 AM-12 PM and 10 PM-12 AM", timesWe: "Weekends 6-8 AM and 6-8 PM",
+      blocks: [ {d:"wd",s:10,e:12}, {d:"wd",s:22,e:24}, {d:"we",s:6,e:8}, {d:"we",s:18,e:20} ] },
+    { name: "Worst Behavior Show", art: "img/rocklan-one-radio-show-worst-behavior.jpg",
+      timesWd: "Weekdays 8-10 AM and 8-10 PM", timesWe: "Weekends 10 AM-12 PM and 10 PM-12 AM",
+      blocks: [ {d:"wd",s:8,e:10}, {d:"wd",s:20,e:22}, {d:"we",s:10,e:12}, {d:"we",s:22,e:24} ] },
+    { name: "Beats And Lyrics Radio", art: "img/rocklan-one-radio-show-beats-lyrics.jpg",
+      timesWd: "Weekdays 12-2 PM", timesWe: "Weekends 12-2 AM",
+      blocks: [ {d:"wd",s:12,e:14}, {d:"we",s:0,e:2} ] },
+    { name: "The RnB Experience", art: "img/rocklan-one-radio-show-rnb-experience.jpg",
+      timesWd: "Weekdays 12-2 AM", timesWe: "Weekends 12-2 PM",
+      blocks: [ {d:"wd",s:0,e:2}, {d:"we",s:12,e:14} ] },
+    { name: "Bad Medicine Show", art: "img/rocklan-one-radio-show-bad-medicine.jpg",
+      timesWd: "Weekdays 4-6 AM and 4-6 PM", timesWe: "Weekends 2-4 AM and 2-4 PM",
+      blocks: [ {d:"wd",s:4,e:6}, {d:"wd",s:16,e:18}, {d:"we",s:2,e:4}, {d:"we",s:14,e:16} ] },
+    { name: "Upside Down Show", art: "img/rocklan-one-radio-show-upside-down.jpg",
+      timesWd: "Weekdays 2-4 AM and 2-4 PM", timesWe: "Weekends 4-6 AM and 4-6 PM",
+      blocks: [ {d:"wd",s:2,e:4}, {d:"wd",s:14,e:16}, {d:"we",s:4,e:6}, {d:"we",s:16,e:18} ] }
+  ];
+  function etParts(date){
+    var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+    var parts = fmt.formatToParts(date);
+    var out = {};
+    for (var i = 0; i < parts.length; i++) out[parts[i].type] = parts[i].value;
+    var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var hour = parseInt(out.hour, 10) % 24;
+    return { day: dayMap[out.weekday], minutes: hour * 60 + parseInt(out.minute, 10) };
+  }
+  function showIndexAt(date){
+    var p = etParts(date);
+    var weekend = (p.day === 0 || p.day === 6);
+    for (var i = 0; i < SHOWS.length; i++) {
+      var blocks = SHOWS[i].blocks;
+      for (var j = 0; j < blocks.length; j++) {
+        var b = blocks[j];
+        if ((b.d === "we") !== weekend) continue;
+        if (p.minutes >= b.s * 60 && p.minutes < b.e * 60) return i;
+      }
+    }
+    return -1;
+  }
+
+  /* Build the Today's Shows popover list. */
+  var schedList = document.getElementById('rl1-sched-list');
+  SHOWS.forEach(function(st){
+    var item = document.createElement('button');
+    item.className = 'rl1p-item';
+    item.type = 'button';
+    var img = document.createElement('img');
+    img.src = st.art;
+    img.alt = "";
+    img.loading = "lazy";
+    var text = document.createElement('span');
+    var nm = document.createElement('p'); nm.className = 'nm'; nm.textContent = st.name;
+    var tm = document.createElement('p'); tm.className = 'tm'; tm.textContent = st.timesWd + " · " + st.timesWe;
+    text.appendChild(nm);
+    text.appendChild(tm);
+    var state = document.createElement('span'); state.className = 'st';
+    item.appendChild(img);
+    item.appendChild(text);
+    item.appendChild(state);
+    item.addEventListener('click', function(){ closePops(); startLive(); });
+    schedList.appendChild(item);
+  });
+
+  function refreshShow(){
+    var idx = showIndexAt(new Date());
+    var name = idx >= 0 ? SHOWS[idx].name : "";
+    if (showEl) showEl.textContent = name;
+    var items = schedList.children;
+    for (var i = 0; i < items.length; i++) {
+      var on = i === idx;
+      items[i].classList.toggle('on', on);
+      var st = items[i].querySelector('.st');
+      if (st) st.textContent = on ? 'On Air Now' : '';
+    }
+    var cards = document.querySelectorAll('[data-rl1-show]');
+    for (var j = 0; j < cards.length; j++) {
+      cards[j].classList.toggle('rl1s-on', cards[j].getAttribute('data-rl1-show') === name);
+    }
+  }
+  refreshShow();
+  setInterval(refreshShow, 30000);
+
+  /* Popovers, share, and hide controls. */
+  var schedBtn = document.getElementById('rl1-mini-sched');
+  var shareBtn = document.getElementById('rl1-mini-sharebtn');
+  var hideBtn = document.getElementById('rl1-mini-hide');
+  var tabBtn = document.getElementById('rl1-mini-tab');
+  var schedPop = document.getElementById('rl1-pop-sched');
+  var sharePop = document.getElementById('rl1-pop-share');
+  function closePops(){
+    schedPop.classList.remove('open');
+    sharePop.classList.remove('open');
+    schedBtn.setAttribute('aria-expanded', 'false');
+    shareBtn.setAttribute('aria-expanded', 'false');
+  }
+  function togglePop(pop, btnEl){
+    var willOpen = !pop.classList.contains('open');
+    closePops();
+    if (willOpen) { pop.classList.add('open'); btnEl.setAttribute('aria-expanded', 'true'); }
+  }
+  schedBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePop(schedPop, schedBtn); });
+  shareBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePop(sharePop, shareBtn); });
+  hideBtn.addEventListener('click', function(){ closePops(); wrap.classList.add('rl1-hidden'); });
+  tabBtn.addEventListener('click', function(){ wrap.classList.remove('rl1-hidden'); });
+  document.addEventListener('click', function(e){
+    var listen = e.target && e.target.closest ? e.target.closest('.rl1-show-listen') : null;
+    if (listen) { startLive(); return; }
+    if (!wrap.contains(e.target)) closePops();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePops(); });
+
+  var SHARE_URL = "https://www.rl1radio.com";
+  var EMBED_CODE = '<iframe src="https://www.rl1radio.com" width="100%" height="120" style="border:0" title="RL1 Radio, RockLan One Radio live player"></iframe>';
+  document.getElementById('rl1-embed-code').value = EMBED_CODE;
+  function copyText(text, label){
+    function done(){ label.hidden = false; setTimeout(function(){ label.hidden = true; }, 2000); }
+    function fallbackCopy(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallbackCopy); }
+    else { fallbackCopy(); }
+  }
+  document.getElementById('rl1-copy-embed').addEventListener('click', function(){ copyText(EMBED_CODE, document.getElementById('rl1-copied-embed')); });
+  document.getElementById('rl1-copy-link').addEventListener('click', function(){ copyText(SHARE_URL, document.getElementById('rl1-copied-link')); });
 })();
 </script>
 <script src="nav-persist.js"></script>
