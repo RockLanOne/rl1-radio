@@ -71,6 +71,21 @@
   footer{margin-top:64px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.95rem}
   footer a{color:var(--accent2);text-decoration:none}
   .tagline{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+  #requestForm .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  #requestForm .field{display:flex;flex-direction:column;gap:6px}
+  #requestForm .field.full{grid-column:1/-1}
+  #requestForm label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  #requestForm label .req{color:var(--accent2)}
+  #requestForm input[type=text],#requestForm input[type=email],#requestForm textarea{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:11px 12px;font-family:inherit;font-size:1rem;width:100%}
+  #requestForm textarea{resize:vertical;min-height:96px}
+  #requestForm input:focus,#requestForm textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+  #requestForm button.btn{border:none;cursor:pointer;font-family:inherit;width:100%;text-align:center}
+  #requestForm button.btn[disabled]{opacity:.6;cursor:wait}
+  #requestForm #formStatus{display:none;border-radius:6px;padding:16px;margin-top:18px;text-align:center}
+  #requestForm #formStatus.ok{display:block;background:#122b18;border:1px solid #2c5c38;color:#bfe6c8}
+  #requestForm #formStatus.err{display:block;background:#2b1214;border:1px solid #5c2c2c;color:#e6bfbf}
+  #requestForm .hp{position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden}
+  @media(max-width:640px){#requestForm .grid{grid-template-columns:1fr}}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <!-- Google tag (gtag.js) -->
@@ -130,7 +145,19 @@ gtag('config', 'G-S6EWVGB5CL');
 <section>
   <div class="wrap">
     <div class="playerbox">
-      <script src="https://embed.radio.co/request/w9fe125d.js"></script>
+      <form id="requestForm" novalidate>
+        <div class="grid">
+          <div class="field"><label for="r-name">Your Name <span class="req">*</span></label><input type="text" id="r-name" name="Your Name" required></div>
+          <div class="field"><label for="r-email">Your Email <span class="req">*</span></label><input type="email" id="r-email" name="Your Email" required></div>
+          <div class="field"><label for="r-song">Song Title <span class="req">*</span></label><input type="text" id="r-song" name="Song Title" required></div>
+          <div class="field"><label for="r-artist">Artist Name <span class="req">*</span></label><input type="text" id="r-artist" name="Artist Name" required></div>
+          <div class="field full"><label for="r-note">Dedication or Shoutout</label><textarea id="r-note" name="Dedication or Shoutout"></textarea></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM" style="margin:16px 0"></div>
+        <button class="btn" type="submit" id="requestBtn">Send Song Request</button>
+        <div id="formStatus" role="status"></div>
+      </form>
     </div>
   </div>
 </section>
@@ -194,6 +221,85 @@ gtag('config', 'G-S6EWVGB5CL');
   }
   poll();
   setInterval(poll, 30000);
+})();
+</script>
+<script>
+(function(){
+  /* The Turnstile api.js is loaded dynamically instead of with a static
+     script tag. A static cross-origin script tag would make nav-persist
+     treat this page as an external embed page and fall back to a full
+     page load, and a page swapped in seamlessly never runs external
+     scripts, so the widget is loaded and rendered from here. The widget
+     markup, sitekey, and placement in the form match the other RL1
+     forms exactly. */
+  var form = document.getElementById('requestForm');
+  var tsEl = form ? form.querySelector('.cf-turnstile') : null;
+  function renderTs(){
+    if (!tsEl || !window.turnstile) return;
+    if (tsEl.querySelector('iframe')) return;
+    try { window.turnstile.render(tsEl, { sitekey: tsEl.getAttribute('data-sitekey') }); } catch (e) {}
+  }
+  function loadTs(){
+    if (!tsEl) return;
+    if (window.turnstile) { renderTs(); return; }
+    if (document.querySelector('script[data-rl1-turnstile]')) {
+      var t = setInterval(function(){ if (window.turnstile) { clearInterval(t); renderTs(); } }, 200);
+      setTimeout(function(){ clearInterval(t); }, 10000);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    s.defer = true;
+    s.setAttribute('data-rl1-turnstile', '1');
+    s.onload = renderTs;
+    document.head.appendChild(s);
+  }
+  loadTs();
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = document.getElementById('formStatus');
+    var btn = document.getElementById('requestBtn');
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var data = {};
+    new FormData(form).forEach(function (v, k) { if (k !== '_honey') data[k] = v; });
+    if (form.querySelector('[name="_honey"]').value) { return; }
+    data['_subject'] = 'Song Request: ' + (data['Song Title'] || '') + ' by ' + (data['Artist Name'] || '');
+    data['_template'] = 'table';
+    btn.disabled = true; btn.textContent = 'Sending...';
+    status.className = ''; status.style.display = 'none';
+    function sendForm() {
+      var fd = new FormData();
+      Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
+      return fetch('https://rocklan-forms.rocklanone.workers.dev/', {
+        method: 'POST',
+        body: fd,
+        headers: { 'Accept': 'application/json' }
+      }).then(function (r) {
+        if (!r.ok) { throw new Error('send failed'); }
+        return r.json();
+      }).then(function (j) {
+        if (String(j.success) !== 'true') { throw new Error('send failed'); }
+        return j;
+      }).catch(function () {
+        throw new Error('send failed');
+      });
+    }
+    sendForm().then(function (j) {
+      if (String(j.success) === 'true') {
+        status.className = 'ok'; status.style.display = 'block';
+        status.textContent = 'Thank you. Your song request has been received. Keep listening to RockLan One Radio, your record could be coming up.';
+        form.reset();
+        status.scrollIntoView({behavior: 'smooth', block: 'center'});
+      } else { throw new Error('send failed'); }
+    }).catch(function () {
+      status.className = 'err'; status.style.display = 'block';
+      status.textContent = 'Something went wrong sending your song request. Please try again, or email us at Info@RL1Radio.com.';
+    }).finally(function () {
+      btn.disabled = false; btn.textContent = 'Send Song Request';
+    });
+  });
 })();
 </script>
 <!-- RL1 persistent player -->

@@ -63,6 +63,16 @@
   footer{margin-top:64px;border-top:1px solid var(--border);padding:34px 0 44px;text-align:center;color:var(--muted);font-size:.95rem}
   footer a{color:var(--accent2);text-decoration:none}
   .tagline{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;margin-bottom:10px}
+  .sched-days{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin:30px 0 14px}
+  .sched-days:first-of-type{margin-top:6px}
+  .sched-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(max-width:640px){.sched-grid{grid-template-columns:1fr}}
+  .sched-block{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px}
+  .sched-block .sched-time{color:var(--muted);font-size:.92rem;font-weight:600;white-space:nowrap;min-width:118px}
+  .sched-block .sched-name{font-weight:700;font-size:1.02rem}
+  .sched-block .sched-onair{display:none;margin-left:auto;color:#e3c98a;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .sched-block.on{border-color:var(--accent);background:var(--surface2)}
+  .sched-block.on .sched-onair{display:inline-block}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <!-- Google tag (gtag.js) -->
@@ -137,7 +147,38 @@ gtag('config', 'G-S6EWVGB5CL');
 
 <section style="padding-top:56px">
   <div class="wrap">
-    <div class="sched-embed"><script src="https://embed.radio.co/embeds/schedule/esb61b640.js"></script></div>
+    <h2>Full Week <span class="accent">Schedule</span></h2>
+    <p class="section-lede">Every show, every day, in Eastern Time. The block on air right now is highlighted.</p>
+    <h3 class="sched-days">Monday to Friday</h3>
+    <div class="sched-grid">
+      <div class="sched-block" data-grid="wd" data-start="0" data-end="2"><span class="sched-time">12-2 AM</span><span class="sched-name">The RnB Experience</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="2" data-end="4"><span class="sched-time">2-4 AM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="4" data-end="6"><span class="sched-time">4-6 AM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="6" data-end="8"><span class="sched-time">6-8 AM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="8" data-end="10"><span class="sched-time">8-10 AM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="10" data-end="12"><span class="sched-time">10 AM-12 PM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="12" data-end="14"><span class="sched-time">12-2 PM</span><span class="sched-name">Beats And Lyrics Radio</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="14" data-end="16"><span class="sched-time">2-4 PM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="16" data-end="18"><span class="sched-time">4-6 PM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="18" data-end="20"><span class="sched-time">6-8 PM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="20" data-end="22"><span class="sched-time">8-10 PM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="wd" data-start="22" data-end="24"><span class="sched-time">10 PM-12 AM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
+    </div>
+    <h3 class="sched-days">Saturday to Sunday</h3>
+    <div class="sched-grid">
+      <div class="sched-block" data-grid="we" data-start="0" data-end="2"><span class="sched-time">12-2 AM</span><span class="sched-name">Beats And Lyrics Radio</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="2" data-end="4"><span class="sched-time">2-4 AM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="4" data-end="6"><span class="sched-time">4-6 AM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="6" data-end="8"><span class="sched-time">6-8 AM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="8" data-end="10"><span class="sched-time">8-10 AM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="10" data-end="12"><span class="sched-time">10 AM-12 PM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="12" data-end="14"><span class="sched-time">12-2 PM</span><span class="sched-name">The RnB Experience</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="14" data-end="16"><span class="sched-time">2-4 PM</span><span class="sched-name">Bad Medicine Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="16" data-end="18"><span class="sched-time">4-6 PM</span><span class="sched-name">Upside Down Show</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="18" data-end="20"><span class="sched-time">6-8 PM</span><span class="sched-name">Hip-Hop Indie Nation</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="20" data-end="22"><span class="sched-time">8-10 PM</span><span class="sched-name">Priority Playlist</span><span class="sched-onair">On Air Now</span></div>
+      <div class="sched-block" data-grid="we" data-start="22" data-end="24"><span class="sched-time">10 PM-12 AM</span><span class="sched-name">Worst Behavior Show</span><span class="sched-onair">On Air Now</span></div>
+    </div>
   </div>
 </section>
 
@@ -149,6 +190,36 @@ gtag('config', 'G-S6EWVGB5CL');
   </div>
 </footer>
 
+<script>
+(function(){
+  /* Highlight the schedule block on air right now, Eastern Time. Uses
+     the same ET computation as the player: weekday blocks carry
+     data-grid "wd" and weekend blocks data-grid "we", with 24 hour
+     start and end hours in data-start and data-end. */
+  function etParts(date){
+    var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" });
+    var parts = fmt.formatToParts(date);
+    var out = {};
+    for (var i = 0; i < parts.length; i++) out[parts[i].type] = parts[i].value;
+    var dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    var hour = parseInt(out.hour, 10) % 24;
+    return { day: dayMap[out.weekday], minutes: hour * 60 + parseInt(out.minute, 10) };
+  }
+  function refreshSchedule(){
+    var p = etParts(new Date());
+    var weekend = (p.day === 0 || p.day === 6);
+    var rows = document.querySelectorAll('.sched-block');
+    for (var i = 0; i < rows.length; i++) {
+      var isWe = rows[i].getAttribute('data-grid') === 'we';
+      var s = parseInt(rows[i].getAttribute('data-start'), 10) * 60;
+      var e = parseInt(rows[i].getAttribute('data-end'), 10) * 60;
+      rows[i].classList.toggle('on', isWe === weekend && p.minutes >= s && p.minutes < e);
+    }
+  }
+  refreshSchedule();
+  setInterval(refreshSchedule, 30000);
+})();
+</script>
 <!-- RL1 persistent player -->
 <style>
   body{padding-bottom:106px}
