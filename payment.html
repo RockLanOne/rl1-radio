@@ -219,11 +219,15 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   .rl1p-item .nm{margin:0;font-size:.92rem;font-weight:700}
   .rl1p-item .tm{margin:2px 0 0;font-size:.74rem;color:#c9bcb4;line-height:1.45}
   .rl1p-item .st{margin-left:auto;font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#e3c98a;white-space:nowrap}
-  .rl1p-embed{display:block;width:calc(100% - 24px);margin:0 12px 6px;min-height:70px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:#0a0608;color:#e8e8e8;font-family:Menlo,Consolas,monospace;font-size:12px;line-height:1.5;resize:vertical}
-  .rl1p-share-row{display:flex;flex-direction:column;gap:6px;padding:4px}
-  .rl1p-share-row button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#f5f0ea;font-size:.92rem;font-weight:600;cursor:pointer;text-align:left;font-family:inherit}
-  .rl1p-share-row button:hover{background:rgba(255,255,255,.07)}
-  .rl1p-share-row .copied{color:#e3c98a;font-size:.8rem;font-weight:400;margin-left:auto}
+  .rl1p-volpop{width:min(250px,calc(100vw - 32px));padding:14px 16px}
+  .rl1p-vol-row{display:flex;align-items:center;gap:12px}
+  .rl1p-vol-mute{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f5f0ea;cursor:pointer}
+  .rl1p-vol-mute:hover{background:#fff;color:#000;border-color:#fff}
+  .rl1p-vol-mute svg{width:17px;height:17px}
+  #rl1-vol-slider{flex:1;min-width:0;margin:0;accent-color:#d21f3c;cursor:pointer}
+  .rl1p-vol-x{display:none}
+  #rl1-mini.rl1-muted .rl1p-vol-x{display:block}
+  #rl1-mini.rl1-muted .rl1p-vol-waves{display:none}
   #rl1-mini-tab{display:none;position:absolute;right:16px;bottom:12px;background:#d21f3c;color:#fff;border:none;border-radius:999px;padding:9px 16px;font-size:.8rem;font-weight:800;letter-spacing:.08em;cursor:pointer;font-family:inherit;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   #rl1-mini.rl1-hidden{background:transparent;border-top:none}
   #rl1-mini.rl1-hidden .rl1p-bar,#rl1-mini.rl1-hidden .rl1p-pop{display:none}
@@ -246,19 +250,17 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
       <p class="rl1p-showline"><span class="rl1p-live"><span class="dot"></span>Live</span><span class="rl1p-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="rl1p-onair">On Air Now</span><span id="rl1-mini-show"></span></p>
     </div>
     <button class="rl1p-btn" id="rl1-mini-sched" type="button" aria-expanded="false" aria-label="Today's Shows schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="3.5" cy="18" r="1" fill="currentColor" stroke="none"/></svg><span class="lbl">Today's Shows</span></button>
-    <button class="rl1p-btn" id="rl1-mini-sharebtn" type="button" aria-expanded="false" aria-label="Share RockLan One Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg><span class="lbl">Share</span></button>
+    <button class="rl1p-btn" id="rl1-mini-volbtn" type="button" aria-expanded="false" aria-label="Volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path class="rl1p-vol-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path class="rl1p-vol-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/><line class="rl1p-vol-x" x1="23" y1="9" x2="17" y2="15"/><line class="rl1p-vol-x" x1="17" y1="9" x2="23" y2="15"/></svg><span class="lbl">Volume</span></button>
     <button class="rl1p-btn" id="rl1-mini-hide" type="button" aria-label="Hide player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg><span class="lbl">Hide</span></button>
   </div>
   <div class="rl1p-pop" id="rl1-pop-sched" role="dialog" aria-label="Today's Shows">
     <h3>Today's Shows</h3>
     <div id="rl1-sched-list"></div>
   </div>
-  <div class="rl1p-pop" id="rl1-pop-share" role="dialog" aria-label="Share RockLan One Radio">
-    <h3>Share</h3>
-    <textarea class="rl1p-embed" id="rl1-embed-code" readonly></textarea>
-    <div class="rl1p-share-row">
-      <button type="button" id="rl1-copy-embed">Copy Embed Code <span class="copied" id="rl1-copied-embed" hidden>Copied</span></button>
-      <button type="button" id="rl1-copy-link">Copy Link <span class="copied" id="rl1-copied-link" hidden>Copied</span></button>
+  <div class="rl1p-pop rl1p-volpop" id="rl1-pop-vol" role="dialog" aria-label="Volume">
+    <div class="rl1p-vol-row">
+      <button class="rl1p-vol-mute" id="rl1-vol-mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path class="rl1p-vol-waves" d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path class="rl1p-vol-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07"/><line class="rl1p-vol-x" x1="23" y1="9" x2="17" y2="15"/><line class="rl1p-vol-x" x1="17" y1="9" x2="23" y2="15"/></svg></button>
+      <input type="range" id="rl1-vol-slider" min="0" max="100" step="1" value="100" aria-label="Volume level">
     </div>
   </div>
   <button id="rl1-mini-tab" type="button" aria-label="Show RockLan One Radio player">&#9654; RL1 Radio</button>
@@ -417,18 +419,18 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   refreshShow();
   setInterval(refreshShow, 30000);
 
-  /* Popovers, share, and hide controls. */
+  /* Popovers, volume, and hide controls. */
   var schedBtn = document.getElementById('rl1-mini-sched');
-  var shareBtn = document.getElementById('rl1-mini-sharebtn');
+  var volBtn = document.getElementById('rl1-mini-volbtn');
   var hideBtn = document.getElementById('rl1-mini-hide');
   var tabBtn = document.getElementById('rl1-mini-tab');
   var schedPop = document.getElementById('rl1-pop-sched');
-  var sharePop = document.getElementById('rl1-pop-share');
+  var volPop = document.getElementById('rl1-pop-vol');
   function closePops(){
     schedPop.classList.remove('open');
-    sharePop.classList.remove('open');
+    volPop.classList.remove('open');
     schedBtn.setAttribute('aria-expanded', 'false');
-    shareBtn.setAttribute('aria-expanded', 'false');
+    volBtn.setAttribute('aria-expanded', 'false');
   }
   function togglePop(pop, btnEl){
     var willOpen = !pop.classList.contains('open');
@@ -436,7 +438,7 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
     if (willOpen) { pop.classList.add('open'); btnEl.setAttribute('aria-expanded', 'true'); }
   }
   schedBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePop(schedPop, schedBtn); });
-  shareBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePop(sharePop, shareBtn); });
+  volBtn.addEventListener('click', function(e){ e.stopPropagation(); togglePop(volPop, volBtn); });
   hideBtn.addEventListener('click', function(){ closePops(); wrap.classList.add('rl1-hidden'); });
   tabBtn.addEventListener('click', function(){ wrap.classList.remove('rl1-hidden'); });
   document.addEventListener('click', function(e){
@@ -446,25 +448,38 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePops(); });
 
-  var SHARE_URL = "https://www.rl1radio.com";
-  var EMBED_CODE = '<iframe src="https://www.rl1radio.com" width="100%" height="120" style="border:0" title="RL1 Radio, RockLan One Radio live player"></iframe>';
-  document.getElementById('rl1-embed-code').value = EMBED_CODE;
-  function copyText(text, label){
-    function done(){ label.hidden = false; setTimeout(function(){ label.hidden = true; }, 2000); }
-    function fallbackCopy(){
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (err) {}
-      document.body.removeChild(ta);
-      done();
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallbackCopy); }
-    else { fallbackCopy(); }
+  /* Volume control. The speaker toggle and the slider drive the audio
+     element the bar owns, and the whole control lives inside #rl1-mini,
+     so the level and its wiring survive seamless page swaps exactly
+     like the rest of the player. */
+  var volSlider = document.getElementById('rl1-vol-slider');
+  var volMuteBtn = document.getElementById('rl1-vol-mute');
+  var lastVol = audio.volume > 0 ? audio.volume : 1;
+  function updateVolUi(){
+    var muted = audio.muted || audio.volume === 0;
+    wrap.classList.toggle('rl1-muted', muted);
+    volMuteBtn.setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    if (document.activeElement !== volSlider) { volSlider.value = muted ? 0 : Math.round(audio.volume * 100); }
   }
-  document.getElementById('rl1-copy-embed').addEventListener('click', function(){ copyText(EMBED_CODE, document.getElementById('rl1-copied-embed')); });
-  document.getElementById('rl1-copy-link').addEventListener('click', function(){ copyText(SHARE_URL, document.getElementById('rl1-copied-link')); });
+  volSlider.addEventListener('input', function(){
+    var v = parseInt(volSlider.value, 10) / 100;
+    if (v > 0) { lastVol = v; audio.muted = false; }
+    audio.volume = v;
+    if (v === 0) { audio.muted = true; }
+    updateVolUi();
+  });
+  volMuteBtn.addEventListener('click', function(){
+    if (audio.muted || audio.volume === 0) {
+      audio.muted = false;
+      if (audio.volume === 0) { audio.volume = lastVol; }
+    } else {
+      lastVol = audio.volume;
+      audio.muted = true;
+    }
+    updateVolUi();
+  });
+  audio.addEventListener('volumechange', updateVolUi);
+  updateVolUi();
 })();
 </script>
 <script src="nav-persist.js"></script>
