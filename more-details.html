@@ -101,19 +101,28 @@ gtag('config', 'G-S6EWVGB5CL');
   ]
 }
 </script>
+<style>
+/* Mobile menu button (Powered By pattern) */
+.menu-btn{display:none}
+@media(max-width:760px){
+.menu-btn{display:block;background:none;border:1px solid #555;color:#fff;border-radius:3px;padding:10px 13px;font:inherit;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+nav .navlinks{display:none}
+nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;position:absolute;top:100%;left:0;right:0;background:rgba(11,11,13,.98);border-bottom:1px solid var(--border);padding:24px;z-index:49}
+}
+</style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
     <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-rl1-logo.png" alt="RockLan One Radio" width="640" height="640"></a>
-    <div class="navlinks">
+    <div class="navlinks" id="navlinks">
       <a href="./">Listen Live</a>
       <a href="schedule">Schedule</a>
       <a href="now-playing">In Rotation</a>
       <a href="submit-your-music">Get Your Music Played</a>
       <a href="more-details">About Us</a>
-    </div>
+    </div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
   </div>
 </nav>
 
@@ -475,5 +484,8 @@ gtag('config', 'G-S6EWVGB5CL');
 })();
 </script>
 <script src="nav-persist.js"></script>
+<script>
+(function(){if(window.__rlMenuInit)return;window.__rlMenuInit=true;document.addEventListener('click',function(e){var b=e.target.closest('[data-menu-btn]');if(!b)return;var n=document.getElementById(b.getAttribute('aria-controls'));if(!n)return;var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o);});document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;document.querySelectorAll('[data-menu-btn][aria-expanded="true"]').forEach(function(b){b.setAttribute('aria-expanded','false');var n=document.getElementById(b.getAttribute('aria-controls'));if(n)n.classList.remove('open');});});})();
+</script>
 </body>
 </html>
