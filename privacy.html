@@ -35,7 +35,7 @@
   .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
   .brandstack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
   .footerlogo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 16px}
-  @media(max-width:760px){nav .wrap{grid-template-columns:minmax(0,1fr) auto}.brandstack{grid-column:1}.menu-btn{grid-column:2;grid-row:1;justify-self:end}}
+  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.brandstack .navcta{grid-column:1;grid-row:2;justify-self:start}.menu-btn{grid-column:2;grid-row:2;justify-self:start}}
   .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
@@ -134,7 +134,9 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
 </main>
 <footer><div class="wrap">
     <img class="footerlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444" loading="lazy" decoding="async">
-<p>RockLan One Radio (RL1 Radio), "The Foundation Of The New Industry"</p>
+<p>Connecting artists and audiences through radio and music discovery.</p>
+<p>A RockLan One platform.</p>
+<p>© 2026 RockLan One Radio. All rights reserved.</p>
 <p>E: <a href="mailto:Info@RL1Radio.com">Info@RL1Radio.com</a> · IG: @RL1Radio · W: www.RL1Radio.com</p>
 </div></footer>
 <script>
