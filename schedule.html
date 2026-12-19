@@ -32,7 +32,10 @@
   nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:10px}
   .brand{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none}
-  .brandlogo{height:100px;width:auto;display:block}
+  .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
+  .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--accent)}
   .navlinks{display:flex;gap:18px;flex-wrap:wrap}
   .navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
@@ -99,14 +102,14 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-rl1-logo.png" alt="RockLan One Radio" width="640" height="640"></a>
+    <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
     <div class="navlinks" id="navlinks">
       <a href="./">Listen Live</a>
       <a href="schedule">Schedule</a>
       <a href="now-playing">In Rotation</a>
       <a href="submit-your-music">Get Your Music Played</a>
       <a href="more-details">About Us</a>
-    </div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
+    </div><div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
   </div>
 </nav>
 

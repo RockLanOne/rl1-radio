@@ -21,13 +21,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0c0c0e;--surface:#151517;--border:#26262b;--gold:#c8102e;--text:#f2efe9;--muted:#a7a29a}
+  :root{--bg:#0c0c0e;--surface:#151517;--border:#26262b;--gold:#c8102e;--accent:#c8102e;--accent2:#e01e2b;--text:#f2efe9;--muted:#a7a29a}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--bg);color:var(--text);font-family:'Montserrat',Arial,sans-serif;line-height:1.6}
   a{color:var(--gold)}
   nav{position:sticky;top:0;z-index:50;background:rgba(12,12,14,.95);border-bottom:1px solid var(--border)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:10px;max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
   .brand{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none}
+  .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
+  .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--gold)}
   .navlinks{display:flex;gap:18px;flex-wrap:wrap}
   .navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
@@ -75,7 +79,7 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
 <body>
 <nav>
   <div class="wrap">
-    <a class="brand" href="index.html">RockLan One <span>Radio</span></a>
+    <a class="brand" href="index.html"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
     <div class="navlinks" id="navlinks">
       <a href="index.html#listen">Listen Live</a>
       <a href="schedule.html">Schedule</a>
@@ -84,7 +88,7 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
       <a href="submit-your-music.html">Get Your Music Played</a>
       <a href="more-details.html">More Details</a>
       <a href="contact.html">Contact Us</a>
-    </div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
+    </div><div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
   </div>
 </nav>
 
