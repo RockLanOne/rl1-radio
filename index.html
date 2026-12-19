@@ -76,7 +76,10 @@
   .pbrand{font-size:1.3rem;font-weight:700;letter-spacing:.04em;margin-top:14px}
   .ptag{color:var(--muted);font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}
   .npwrap{display:flex;align-items:center;gap:24px;justify-content:center;margin:24px 0 6px;text-align:left}
-  .npcover{width:500px;height:500px;max-width:100%;border-radius:12px;border:1px solid var(--border);object-fit:cover;background:var(--surface2);flex:none}
+  .npcoverbox{position:relative;width:500px;height:500px;max-width:100%;border-radius:12px;border:1px solid var(--border);overflow:hidden;background:var(--surface2);flex:none}
+  .npcoverbox::before{content:"";position:absolute;inset:0;background:url("rocklan-one-radio-og-image.jpg") center/cover no-repeat;filter:blur(24px) brightness(.5);transform:scale(1.2)}
+  .npcover{position:relative;width:100%;height:100%;display:block;object-fit:cover}
+  .npcover[src*="rocklan-one-radio-og-image"]{object-fit:contain}
   .npmeta{min-width:0}
   .nplabel{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px}
   .nptitle{font-size:1.7rem;font-weight:700;line-height:1.2}
@@ -86,7 +89,7 @@
   .playerstatus{color:var(--muted);font-size:.9rem;margin-top:10px}
   .recent{max-width:640px;margin:24px auto 0;text-align:left}
   .recent h3{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px;text-align:center}
-  @media(max-width:560px){.npwrap{flex-direction:column;text-align:center}.npmeta{text-align:center}.npcover{width:min(320px,100%);height:auto;aspect-ratio:1/1}}
+  @media(max-width:560px){.npwrap{flex-direction:column;text-align:center}.npmeta{text-align:center}.npcoverbox{width:min(320px,100%);height:auto;aspect-ratio:1/1}}
   .rrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)}
   .rrow:last-child{border-bottom:none}
   .rrow img{width:44px;height:44px;border-radius:6px;object-fit:cover;border:1px solid var(--border);flex:none}
@@ -198,7 +201,7 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
       <p class="pbrand">RockLan One Radio</p>
       <p class="ptag">The Foundation Of The New Industry</p>
       <div class="npwrap">
-        <img class="npcover" id="rl1-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio" width="1200" height="559" loading="lazy" decoding="async">
+        <div class="npcoverbox"><img class="npcover" id="rl1-cover" src="rocklan-one-radio-og-image.jpg" alt="Cover art for the song now playing on RockLan One Radio" width="1200" height="559" loading="lazy" decoding="async"></div>
         <div class="npmeta">
           <p class="nplabel">Now Playing</p>
           <p class="nptitle" id="rl1-title">RockLan One Radio</p>
