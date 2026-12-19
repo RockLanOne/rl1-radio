@@ -51,14 +51,17 @@
   a{color:var(--accent2)}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
   nav{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;flex-wrap:wrap;gap:10px}
+  nav .wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:18px;row-gap:10px;align-items:flex-start;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:10px}
   .brand{font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none}
   .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
+  .brandstack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .footerlogo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 16px}
+  @media(max-width:760px){nav .wrap{grid-template-columns:minmax(0,1fr) auto}.brandstack{grid-column:1}.menu-btn{grid-column:2;grid-row:1;justify-self:end}}
   .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--accent)}
-  .navlinks{display:flex;gap:18px;flex-wrap:wrap}
+  .navlinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;justify-self:end;width:fit-content;max-width:100%;align-self:center;text-align:right;}
   .navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
   .navlinks a:hover{color:var(--accent2)}
   header.hero{padding:56px 0 8px;text-align:center}
@@ -174,14 +177,17 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
+    <div class="brandstack">
+      <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
+      <div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div>
+    </div>
     <div class="navlinks" id="navlinks">
       <a href="./">Listen Live</a>
       <a href="schedule">Schedule</a>
       <a href="now-playing">In Rotation</a>
       <a href="submit-your-music">Get Your Music Played</a>
       <a href="more-details">About Us</a>
-    </div><div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
+    </div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
   </div>
 </nav>
 
@@ -394,6 +400,7 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
 
 <footer>
   <div class="wrap">
+    <img class="footerlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444" loading="lazy" decoding="async">
     <div class="tagline">THE FOUNDATION OF THE NEW INDUSTRY</div>
     <p>ROCKLAN ONE RADIO (RL1 RADIO)</p>
     <p style="margin-top:8px">E: <a href="mailto:Info@RL1Radio.com">Info@RL1Radio.com</a> · IG: <a href="https://www.instagram.com/rl1radio" target="_blank" rel="noopener">@RL1Radio</a> · W: <a href="https://www.rl1radio.com">www.RL1Radio.com</a></p>
