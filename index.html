@@ -199,6 +199,46 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
   </div>
 </header>
 
+<style>
+/* RockLan One All Access Pass section (staged Dec 21, 2026) */
+.aa-section{padding:64px 0;background:transparent}
+.aa-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.aa-kicker{display:block;color:#c8102e;letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;font-weight:700;margin-bottom:14px}
+.aa-head{margin:0 0 16px}
+.aa-lede{color:#b8b3a7;max-width:560px;line-height:1.65;margin:0}
+.aa-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.aa-badge{background:#ffffff;border-radius:8px;padding:12px 16px;display:inline-flex;align-items:center;line-height:0}
+.aa-badge img{width:111px;height:35px;display:block}
+.aa-gbtn{display:inline-flex;align-items:center;background:#c8102e;color:#ffffff;text-decoration:none;font-weight:700;font-size:.95rem;padding:15px 24px;border-radius:30px;min-height:59px;box-sizing:border-box}
+.aa-card{background:#000000;border:1px solid #2a2a30;border-radius:18px;padding:22px;max-width:430px;width:100%;margin:0 auto;box-sizing:border-box}
+.aa-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.aa-logo{width:172px;height:auto;display:block}
+.aa-status{text-align:right;display:flex;flex-direction:column;gap:2px}
+.aa-flabel{color:#c8102e;font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.aa-fvalue{color:#f4f1ea;font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.aa-strip{width:100%;height:auto;display:block;margin:16px 0 14px}
+.aa-offer{display:flex;flex-direction:column;gap:3px}
+.aa-fvalue-lg{color:#f4f1ea;font-size:1.08rem;font-weight:600}
+@media (max-width:820px){.aa-grid{grid-template-columns:1fr;gap:30px}.aa-section{padding:48px 0}}
+</style>
+<section class="aa-section" aria-label="RockLan One All Access Pass">
+<div class="wrap aa-grid">
+<div class="aa-copy">
+<span class="aa-kicker">RockLan One All Access</span>
+<h2 class="aa-head">Get Your Free RockLan One All Access Pass</h2>
+<p class="aa-lede">Unlock exclusive offers, early event access, ticket giveaways, artist opportunities and special promotions across the RockLan One network, delivered directly to your mobile wallet.</p>
+<div class="aa-ctas">
+<a class="aa-badge" href="all-access"><img src="img/add-to-apple-wallet.svg" alt="Add to Apple Wallet" width="111" height="35"></a>
+<a class="aa-gbtn" href="all-access">Add to Google Wallet</a>
+</div>
+</div>
+<div class="aa-card" role="img" aria-label="RockLan One All Access Pass card">
+<div class="aa-card-top"><img class="aa-logo" src="img/all-access-logo.png" alt="RockLan One" width="468" height="81"><div class="aa-status"><span class="aa-flabel">Status</span><span class="aa-fvalue">Active</span></div></div>
+<img class="aa-strip" src="img/all-access-strip.png" alt="All Access" width="1125" height="432">
+<div class="aa-offer"><span class="aa-flabel">Current Offer</span><span class="aa-fvalue-lg">Exclusive Event Access</span></div>
+</div>
+</div>
+</section>
 <section id="listen">
   <div class="wrap" style="text-align:center">
     <h2>Listen <span class="accent">Live</span></h2>
@@ -402,6 +442,7 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
     <p>Connecting artists and audiences through radio and music discovery.</p>
     <p>A RockLan One platform.</p>
     <p>© 2026 RockLan One Radio. All rights reserved.</p>
+    <p><a href="all-access">RockLan One All Access Pass</a></p>
   </div>
 </footer>
 
