@@ -43,9 +43,6 @@
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--accent)}
-  .navlinks{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end;justify-self:end;width:fit-content;max-width:100%;align-self:center;text-align:right;}
-  .navlinks a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
-  .navlinks a:hover{color:var(--accent2)}
   header.hero{padding:56px 0 8px;text-align:center}
   .kicker{color:var(--accent);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;margin-bottom:14px}
   h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.08;letter-spacing:.02em;text-transform:uppercase}
@@ -95,12 +92,24 @@ gtag('config', 'G-S6EWVGB5CL');
 }
 </script>
 <style>
-/* Mobile menu button (Powered By pattern) */
-.menu-btn{display:none}
+/* Menu button and panel (RockLanOne.com pattern, RL1 colors) */
+.menu-btn{font-family:inherit;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--text);padding:10px 22px;border-radius:999px;cursor:pointer;justify-self:end;align-self:center;transition:background .2s ease,color .2s ease}
+.menu-btn:hover{background:var(--text);color:#000}
+.nav-panel{position:absolute;top:calc(100% + 10px);right:max(24px,calc((100% - 1080px)/2 + 24px));width:380px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:calc(100vh - 120px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease;z-index:60}
+.nav-panel.open{opacity:1;visibility:visible;transform:none}
+.nav-panel-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--border)}
+.nav-panel-title{font-size:.72rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.nav-panel-close{font-family:inherit;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--text);padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .2s ease,color .2s ease}
+.nav-panel-close:hover{background:var(--text);color:#000}
+.nav-list{list-style:none;padding:8px 10px;margin:0}
+.nav-list li{border-bottom:1px solid var(--border)}
+.nav-list li:last-child{border-bottom:none}
+.nav-list a{display:flex;align-items:baseline;gap:12px;padding:10px 8px;text-decoration:none;border-radius:8px;font-size:1rem;font-weight:700;color:var(--text);transition:color .15s ease,background .15s ease}
+.nav-list a:hover{color:var(--accent);background:var(--panel2)}
+.nav-list .num{font-size:.68rem;font-weight:600;letter-spacing:.16em;color:var(--accent);min-width:22px}
 @media(max-width:760px){
-.menu-btn{display:block;background:none;border:1px solid #555;color:#fff;border-radius:3px;padding:10px 13px;font:inherit;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-nav .navlinks{display:none}
-nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:20px;position:absolute;top:100%;left:0;right:0;background:rgba(11,11,13,.98);border-bottom:1px solid var(--border);padding:24px;z-index:49}
+.menu-btn{justify-self:start}
+.nav-panel{left:0;right:0;width:auto;max-width:none;top:100%;border-left:none;border-right:none;border-radius:0 0 14px 14px}
 }
 </style>
 </head>
@@ -112,14 +121,21 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
       <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
       <div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div>
     </div>
-    <div class="navlinks" id="navlinks">
-      <a href="./">RL1 Radio</a>
-      <a href="schedule">Schedule</a>
-      <a href="now-playing">In Rotation</a>
-      <a href="submit-your-music">Get Your Music Played</a>
-      <a href="more-details">About Us</a>
-      <a href="careers">Careers</a>
-    </div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+  </div>
+  <div class="nav-panel" id="nav-panel" aria-hidden="true">
+    <div class="nav-panel-head">
+      <span class="nav-panel-title">Menu</span>
+      <button class="nav-panel-close" type="button" id="nav-close">Close</button>
+    </div>
+    <ul class="nav-list">
+        <li><a href="./"><span class="num">01</span>RL1 Radio</a></li>
+        <li><a href="schedule"><span class="num">02</span>Schedule</a></li>
+        <li><a href="now-playing"><span class="num">03</span>In Rotation</a></li>
+        <li><a href="submit-your-music"><span class="num">04</span>Get Your Music Played</a></li>
+        <li><a href="more-details"><span class="num">05</span>About Us</a></li>
+        <li><a href="careers"><span class="num">06</span>Careers</a></li>
+    </ul>
   </div>
 </nav>
 
@@ -552,7 +568,7 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
 </script>
 <script src="nav-persist.js"></script>
 <script>
-(function(){if(window.__rlMenuInit)return;window.__rlMenuInit=true;document.addEventListener('click',function(e){var b=e.target.closest('[data-menu-btn]');if(!b)return;var n=document.getElementById(b.getAttribute('aria-controls'));if(!n)return;var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));n.classList.toggle('open',o);});document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;document.querySelectorAll('[data-menu-btn][aria-expanded="true"]').forEach(function(b){b.setAttribute('aria-expanded','false');var n=document.getElementById(b.getAttribute('aria-controls'));if(n)n.classList.remove('open');});});})();
+(function(){if(window.__rlNavPanel)return;window.__rlNavPanel=true;var panel=document.getElementById('nav-panel');var openBtn=document.getElementById('menu-btn');var closeBtn=document.getElementById('nav-close');if(!panel||!openBtn)return;function isOpen(){return panel.classList.contains('open');}function openNav(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');openBtn.setAttribute('aria-expanded','true');}function closeNav(f){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');openBtn.setAttribute('aria-expanded','false');if(f){openBtn.focus();}}openBtn.addEventListener('click',function(){if(isOpen()){closeNav(false);}else{openNav();}});if(closeBtn){closeBtn.addEventListener('click',function(){closeNav(true);});}panel.addEventListener('click',function(e){if(e.target.closest('a')){closeNav(false);}});document.addEventListener('click',function(e){if(isOpen()&&!panel.contains(e.target)&&!openBtn.contains(e.target)){closeNav(false);}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){closeNav(true);}});})();
 </script>
 </body>
 </html>
