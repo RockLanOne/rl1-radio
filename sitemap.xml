@@ -9,4 +9,14 @@
   <url><loc>https://www.rl1radio.com/privacy</loc><lastmod>2026-12-17</lastmod><priority>0.5</priority></url>
   <url><loc>https://www.rl1radio.com/all-access</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.rl1radio.com/careers</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url>
+    <loc>https://www.rl1radio.com/apply-dj</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.rl1radio.com/apply-sales</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
