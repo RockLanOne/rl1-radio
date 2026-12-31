@@ -177,14 +177,10 @@ gtag('config', 'G-S6EWVGB5CL');
     <h2 style="text-transform:uppercase;letter-spacing:.04em">Choose Your Sponsorship</h2>
     <p class="paynote">RockLan One Radio, tracked by Digital Radio Tracker and Mediabase.</p>
     <div class="setgrid">
-      <div class="setcard"><h3>Show Sponsorship</h3><p class="plays">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p><ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul><p class="price">$499/week</p><a class="paybtn" href="#sponsorForm" data-sponsor="show">Fill Out The Sponsor Form</a><br><a class="paybtn alt" href="https://square.link/u/2pb79yGf" target="_blank" rel="noopener">Pay $499/Week</a></div>
-      <div class="setcard"><h3>Station Presenting Sponsor</h3><p class="plays">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p><ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: Priority Playlist Top 10</li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul><p class="price">$1,499/month</p><a class="paybtn" href="#sponsorForm" data-sponsor="presenting">Fill Out The Sponsor Form</a><br><a class="paybtn alt" href="https://square.link/u/ImAXvZKd" target="_blank" rel="noopener">Pay $1,499/Month</a></div>
+      <div class="setcard"><h3>Show Sponsorship</h3><p class="plays">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p><ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul><p class="price">$499/week</p></div>
+      <div class="setcard"><h3>Station Presenting Sponsor</h3><p class="plays">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p><ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: Priority Playlist Top 10</li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul><p class="price">$1,499/month</p></div>
     </div>
     <p class="paynote">Questions before you commit? <a href="contact" style="color:var(--accent2)">Contact the station</a> and we will walk you through placement.</p>
-  </section>
-  <section style="margin-top:36px">
-    <h2 style="text-transform:uppercase;letter-spacing:.04em">Good To Know</h2>
-    <p class="paynote">Airplay is tracked by Digital Radio Tracker and Mediabase, and sponsors receive placement across the station's broadcasts, show pages, and social features for the full term paid.</p>
   </section>
 </main>
 
@@ -584,13 +580,6 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
 
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
-document.addEventListener('click', function (e) {
-  var link = e.target.closest ? e.target.closest('[data-sponsor]') : null;
-  if (!link) return;
-  var idx = link.getAttribute('data-sponsor') === 'presenting' ? 1 : 0;
-  var radios = document.querySelectorAll('[name="Sponsorship Package"]');
-  if (radios[idx]) { radios[idx].checked = true; }
-});
 (function () {
   var p = new URLSearchParams(location.search).get('plan');
   if (!p) return;
