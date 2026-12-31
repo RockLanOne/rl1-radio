@@ -38,7 +38,7 @@
   .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
   .brandstack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
   .footerlogo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 16px}
-  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.nav-actions{grid-column:2/-1;grid-row:2;justify-self:end}.menu-btn{justify-self:start}}
+  @media(max-width:760px){nav .wrap{grid-template-columns:minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:stretch}.brandlogo{width:100%;max-width:100%;height:auto;max-height:none}.nav-actions{grid-column:1/-1;grid-row:2;justify-self:center}.menu-btn{justify-self:start}}
   .nav-actions{display:flex;gap:10px;align-items:center;justify-self:end;align-self:center}
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
@@ -93,7 +93,7 @@ gtag('config', 'G-S6EWVGB5CL');
 </script>
 <style>
 /* Menu button and panel (RockLanOne.com pattern, RL1 colors) */
-.menu-btn{font-family:inherit;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--text);padding:10px 22px;border-radius:999px;cursor:pointer;justify-self:end;align-self:center;transition:background .2s ease,color .2s ease}
+.menu-btn{font-family:inherit;font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:transparent;color:var(--text);border:1px solid var(--text);padding:10px 22px;border-radius:8px;cursor:pointer;justify-self:end;align-self:center;transition:background .2s ease,color .2s ease}
 .menu-btn:hover{background:var(--text);color:#000}
 .nav-panel{position:absolute;top:calc(100% + 10px);right:max(24px,calc((100% - 1080px)/2 + 24px));width:380px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5);max-height:calc(100vh - 120px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease;z-index:60}
 .nav-panel.open{opacity:1;visibility:visible;transform:none}
@@ -166,42 +166,47 @@ gtag('config', 'G-S6EWVGB5CL');
   .rl1s-body{padding:18px;display:flex;flex-direction:column;flex:1;text-align:left}
   .rl1s-body h3{margin:0 0 8px;font-size:1.3rem;line-height:1.2}
   .rl1s-times{margin:0 0 3px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#c9bcb4)}
+  .rl1s-more{margin:8px 0 0}
+  .rl1s-more a{color:var(--accent2,#e8b4a0);text-decoration:none;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
 </style>
     <div class="rl1s-grid">
       <article class="rl1s-card" data-rl1-show="Priority Playlist">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-priority-playlist.jpg" alt="Priority Playlist artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>Priority Playlist</h3>
           <p class="rl1s-times">Daily 8-10 AM and 8-10 PM</p>
+          <p class="rl1s-more"><a href="priority-playlist">Visit the show page</a></p>
         </div>
       </article>
       <article class="rl1s-card" data-rl1-show="Hip-Hop Indie Nation">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-hiphop-indie-nation.jpg" alt="Hip-Hop Indie Nation artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>Hip-Hop Indie Nation</h3>
           <p class="rl1s-times">Daily 10 AM-12 PM</p>
+          <p class="rl1s-more"><a href="hip-hop-indie-nation">Visit the show page</a></p>
         </div>
       </article>
       <article class="rl1s-card" data-rl1-show="Worst Behavior Show">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-worst-behavior.jpg" alt="Worst Behavior Show artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>Worst Behavior Show</h3>
           <p class="rl1s-times">Daily 6-8 AM and 6-8 PM</p>
+          <p class="rl1s-more"><a href="worst-behavior">Visit the show page</a></p>
         </div>
       </article>
       <article class="rl1s-card" data-rl1-show="Beats And Lyrics Radio">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-beats-lyrics.jpg" alt="Beats And Lyrics Radio artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>Beats And Lyrics Radio</h3>
@@ -211,17 +216,18 @@ gtag('config', 'G-S6EWVGB5CL');
       <article class="rl1s-card" data-rl1-show="The RnB Experience">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-rnb-experience.jpg" alt="The RnB Experience artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>The RnB Experience</h3>
           <p class="rl1s-times">Daily 12-2 AM and 2-4 PM</p>
+          <p class="rl1s-more"><a href="the-rnb-experience">Visit the show page</a></p>
         </div>
       </article>
       <article class="rl1s-card" data-rl1-show="Bad Medicine Show">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-bad-medicine.jpg" alt="Bad Medicine Show artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>Bad Medicine Show</h3>
@@ -231,7 +237,7 @@ gtag('config', 'G-S6EWVGB5CL');
       <article class="rl1s-card" data-rl1-show="Upside Down Show">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-upside-down.jpg" alt="Upside Down Show artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>Upside Down Show</h3>
@@ -241,11 +247,12 @@ gtag('config', 'G-S6EWVGB5CL');
       <article class="rl1s-card" data-rl1-show="New Rhyme Cinema">
         <div class="rl1s-art">
           <img src="img/rocklan-one-radio-show-new-rhyme-cinema.jpg" alt="New Rhyme Cinema artwork" width="800" height="800" loading="lazy" decoding="async">
-          <span class="rl1s-onair"><span class="rl1s-dot"></span>On Air Now</span>
+          
         </div>
         <div class="rl1s-body">
           <h3>New Rhyme Cinema</h3>
           <p class="rl1s-times">Daily 10 PM-12 AM</p>
+          <p class="rl1s-more"><a href="new-rhyme-cinema">Visit the show page</a></p>
         </div>
       </article>
     </div>
@@ -256,6 +263,7 @@ gtag('config', 'G-S6EWVGB5CL');
   <div class="wrap">
     <img class="footerlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444" loading="lazy" decoding="async">
     <p>Connecting artists and audiences through radio and music discovery.</p>
+    <p style="margin:16px 0 2px"><a href="https://www.instagram.com/rl1radio" target="_blank" rel="noopener" style="margin:0 9px">Instagram</a><a href="https://www.facebook.com/101716861534889" target="_blank" rel="noopener" style="margin:0 9px">Facebook</a><a href="https://x.com/RL1Radio" target="_blank" rel="noopener" style="margin:0 9px">X</a><a href="https://discord.gg/GvCDJ2sV" target="_blank" rel="noopener" style="margin:0 9px">Discord</a></p>
     <p>A RockLan One platform.</p>
     <p>© 2026 RockLan One Radio. All rights reserved.</p>
     <p><a href="all-access">RockLan One All Access Pass</a></p>
@@ -496,7 +504,18 @@ gtag('config', 'G-S6EWVGB5CL');
     }
     var cards = document.querySelectorAll('[data-rl1-show]');
     for (var j = 0; j < cards.length; j++) {
-      cards[j].classList.toggle('rl1s-on', cards[j].getAttribute('data-rl1-show') === name);
+      var onCard = cards[j].getAttribute('data-rl1-show') === name;
+      cards[j].classList.toggle('rl1s-on', onCard);
+      var art = cards[j].querySelector('.rl1s-art');
+      var badge = art ? art.querySelector('.rl1s-onair') : null;
+      if (onCard && art && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'rl1s-onair';
+        badge.innerHTML = '<span class="rl1s-dot"></span>On Air Now';
+        art.appendChild(badge);
+      } else if (!onCard && badge) {
+        badge.parentNode.removeChild(badge);
+      }
     }
   }
   refreshShow();
