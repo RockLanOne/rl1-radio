@@ -38,8 +38,8 @@
   .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
   .brandstack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
   .footerlogo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 16px}
-  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.brandstack .navcta{grid-column:1;grid-row:2;justify-self:start}.menu-btn{grid-column:2;grid-row:2;justify-self:start}}
-  .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.nav-actions{grid-column:2/-1;grid-row:2;justify-self:end}.menu-btn{justify-self:start}}
+  .nav-actions{display:flex;gap:10px;align-items:center;justify-self:end;align-self:center}
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--accent)}
@@ -74,6 +74,24 @@
   footer{border-top:1px solid var(--border);padding:28px 0 40px;margin-top:40px;text-align:center;color:var(--muted);font-size:.9rem}
   footer a{color:var(--accent2);text-decoration:none}
   @media(max-width:640px){.grid{grid-template-columns:1fr}}
+
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 6px}
+  @media(max-width:640px){.plans{grid-template-columns:1fr}}
+  .plan{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:24px;text-align:left;position:relative}
+  .plan.featured{border-color:var(--accent)}
+  .plan .tag{position:absolute;top:-11px;right:16px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .plan h3{font-size:1.12rem;text-transform:uppercase;letter-spacing:.04em}
+  .plan .spins{color:var(--muted);margin:4px 0 8px}
+  .plan .price{font-size:1.7rem;font-weight:800;margin:6px 0 4px}
+  .plan .per{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+  .plan ul{list-style:none;margin:0 0 16px}
+  .plan li{color:var(--muted);padding:5px 0;border-bottom:1px solid var(--border)}
+  .plan li:last-child{border-bottom:none}
+  .planbtn{display:inline-block;background:var(--accent);color:#fff;padding:12px 26px;border-radius:6px;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;font-weight:700;text-decoration:none}
+  .planbtn:hover{background:var(--accent2)}
+  .secthead{text-align:center;padding:34px 0 4px}
+  .secthead h2{font-size:clamp(1.6rem,4.5vw,2.3rem);text-transform:uppercase;letter-spacing:.02em;line-height:1.12}
+  .secthead h2 .accent{color:var(--accent)}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S6EWVGB5CL"></script>
@@ -111,9 +129,8 @@ gtag('config', 'G-S6EWVGB5CL');
   <div class="wrap">
     <div class="brandstack">
       <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
-      <div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div>
     </div>
-    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    <div class="nav-actions"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a><button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button></div>
   </div>
   <div class="nav-panel" id="nav-panel" aria-hidden="true">
     <div class="nav-panel-head">
@@ -139,7 +156,47 @@ gtag('config', 'G-S6EWVGB5CL');
   </div>
 </header>
 
+<section class="wrap">
+  <div class="secthead"><p class="kicker">Airplay Plans</p><h2>Choose Your <span class="accent">Rotation</span></h2></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Light Rotation</h3>
+      <p class="spins">5-10 spins per week</p>
+      <p class="price">$29.99</p>
+      <p class="per">/week, cancel anytime</p>
+      <ul><li>5-10 Mediabase spins/week</li><li>Airplay Card + spin report</li><li>Weekly report</li></ul>
+      <a class="planbtn" href="#intakeForm" data-plan="plan-light">Get Light Rotation</a>
+    </div>
+    <div class="plan featured">
+      <span class="tag">Featured</span>
+      <h3>Medium Rotation</h3>
+      <p class="spins">10-15 spins per week</p>
+      <p class="price">$50</p>
+      <p class="per">/week, cancel anytime</p>
+      <ul><li>10-15 Mediabase spins/week</li><li>Priority queue placement</li><li>Airplay Card + spin report</li><li>Weekly report</li></ul>
+      <a class="planbtn" href="#intakeForm" data-plan="plan-medium">Get Medium Rotation</a>
+    </div>
+    <div class="plan">
+      <h3>Power Rotation</h3>
+      <p class="spins">15-20 spins per week</p>
+      <p class="price">$90</p>
+      <p class="per">/week, cancel anytime</p>
+      <ul><li>15-20 Mediabase spins/week</li><li>Top 5 Countdown eligible</li><li>Airplay Card + spin report</li><li>Press Release</li></ul>
+      <a class="planbtn" href="#intakeForm" data-plan="plan-power">Get Power Rotation</a>
+    </div>
+    <div class="plan">
+      <h3>Label Deal</h3>
+      <p class="spins">12 weeks of Power Rotation</p>
+      <p class="price">$1,000</p>
+      <p class="per">one-time, 12 weeks</p>
+      <ul><li>Power rotation every week x 3 months</li><li>Monthly Mediabase reports</li><li>Airplay Card + spin report</li><li>Press Release + Social Push</li></ul>
+      <a class="planbtn" href="#intakeForm" data-plan="plan-label">Get The Label Deal</a>
+    </div>
+  </div>
+</section>
+
 <main class="wrap">
+  <div class="secthead"><p class="kicker">Submit Your Track</p><h2>Submit Your <span class="accent">Track</span></h2></div>
   <form id="intakeForm" novalidate>
     <p class="sect">Artist Information</p>
     <div class="grid">
@@ -160,9 +217,10 @@ gtag('config', 'G-S6EWVGB5CL');
     </div>
     <p class="sect">Song Registration <span class="req">*</span></p>
     <div class="rates">
-      <label class="rate"><input type="radio" name="Song Registration" value="$50 - Weekly Rotation - (5-10 Plays Per Week)" required><span><b>$50, Weekly Rotation</b><br>5-10 plays per week on RockLan One Radio.</span></label>
-      <label class="rate"><input type="radio" name="Song Registration" value="$90 - Weekly Rotation - (15-20 Plays Per Week)"><span><b>$90, Weekly Rotation</b><br>15-20 plays per week on RockLan One Radio.</span></label>
-      <label class="rate"><input type="radio" name="Song Registration" value="$275 - Monthly Rotation Rate - (50-70 Plays per Month)"><span><b>$275, Monthly Rotation Rate</b><br>50-70 plays per month on RockLan One Radio.</span></label>
+      <label class="rate"><input type="radio" id="plan-light" name="Song Registration" value="$29.99/week - Light Rotation - (5-10 Spins Per Week)" required><span><b>$29.99/week, Light Rotation</b><br>5-10 spins per week on RockLan One Radio. Cancel anytime.</span></label>
+      <label class="rate"><input type="radio" id="plan-medium" name="Song Registration" value="$50/week - Medium Rotation - (10-15 Spins Per Week)"><span><b>$50/week, Medium Rotation</b><br>10-15 spins per week on RockLan One Radio. Cancel anytime.</span></label>
+      <label class="rate"><input type="radio" id="plan-power" name="Song Registration" value="$90/week - Power Rotation - (15-20 Spins Per Week)"><span><b>$90/week, Power Rotation</b><br>15-20 spins per week on RockLan One Radio. Cancel anytime.</span></label>
+      <label class="rate"><input type="radio" id="plan-label" name="Song Registration" value="$1,000 - Label Deal - (12 Weeks of Power Rotation)"><span><b>$1,000, Label Deal</b><br>12 weeks of Power Rotation on RockLan One Radio.</span></label>
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="field full"><label for="f-hear">How Did You Hear About RockLan One Radio? <span class="req">*</span></label><input type="text" id="f-hear" name="How Did You Hear About RockLan One Radio" required></div>
@@ -174,6 +232,28 @@ gtag('config', 'G-S6EWVGB5CL');
     <p class="note">Radio Airplay is tracked by Digital Radio Tracker and Mediabase.</p>
   </form>
 </main>
+
+<section class="wrap">
+  <div class="secthead"><p class="kicker">Sponsorships</p><h2>Sponsor The <span class="accent">Station</span></h2></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Show Sponsorship</h3>
+      <p class="spins">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p>
+      <p class="price">$499</p>
+      <p class="per">/week</p>
+      <ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul>
+      <a class="planbtn" href="contact">Sponsor A Show</a>
+    </div>
+    <div class="plan">
+      <h3>Station Presenting Sponsor</h3>
+      <p class="spins">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p>
+      <p class="price">$1,499</p>
+      <p class="per">/month</p>
+      <ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: Priority Playlist Top 10</li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul>
+      <a class="planbtn" href="contact">Become The Presenting Sponsor</a>
+    </div>
+  </div>
+</section>
 
 <section class="wrap" style="text-align:center;padding:6px 20px 26px">
   <p style="color:var(--muted)">Already submitted your music? <a href="payment">Complete your rotation payment</a>.</p>
@@ -543,6 +623,19 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function(){if(window.__rlNavPanel)return;window.__rlNavPanel=true;function panel(){return document.getElementById('nav-panel');}function btn(){return document.getElementById('menu-btn');}function isOpen(){var p=panel();return !!(p&&p.classList.contains('open'));}function openNav(){var p=panel(),b=btn();if(!p||!b)return;p.classList.add('open');p.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');}function closeNav(f){var p=panel(),b=btn();if(!p||!b)return;p.classList.remove('open');p.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');if(f){b.focus();}}document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('#menu-btn')){if(isOpen()){closeNav(false);}else{openNav();}return;}if(t.closest('#nav-close')){closeNav(true);return;}var p=panel();if(p&&p.contains(t)){if(t.closest('a')){closeNav(false);}return;}if(isOpen()){closeNav(false);}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){closeNav(true);}});})();
+</script>
+
+<script>
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-plan]');
+  if (!t) return;
+  var r = document.getElementById(t.getAttribute('data-plan'));
+  if (r) { r.checked = true; }
+});
+(function () {
+  var p = new URLSearchParams(location.search).get('plan');
+  if (p) { var r = document.getElementById('plan-' + p); if (r) { r.checked = true; } }
+})();
 </script>
 </body>
 </html>

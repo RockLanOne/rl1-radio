@@ -38,8 +38,8 @@
   .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
   .brandstack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
   .footerlogo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 16px}
-  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.brandstack .navcta{grid-column:1;grid-row:2;justify-self:start}.menu-btn{grid-column:2;grid-row:2;justify-self:start}}
-  .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.nav-actions{grid-column:2/-1;grid-row:2;justify-self:end}.menu-btn{justify-self:start}}
+  .nav-actions{display:flex;gap:10px;align-items:center;justify-self:end;align-self:center}
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--accent)}
@@ -76,7 +76,7 @@
   @media(max-width:640px){.grid{grid-template-columns:1fr}}
 
   .setgrid{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0 6px}
-  @media (min-width:700px){.setgrid{grid-template-columns:repeat(3,1fr)}}
+  @media (min-width:700px){.setgrid{grid-template-columns:repeat(2,1fr)}}
   .setcard{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:22px;text-align:left}
   .setcard h3{font-size:1.15rem;text-transform:uppercase;letter-spacing:.04em}
   .setcard .plays{color:var(--muted);margin:4px 0 10px}
@@ -120,9 +120,8 @@ gtag('config', 'G-S6EWVGB5CL');
   <div class="wrap">
     <div class="brandstack">
       <a class="brand" href="./"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
-      <div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div>
     </div>
-    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+    <div class="nav-actions"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a><button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button></div>
   </div>
   <div class="nav-panel" id="nav-panel" aria-hidden="true">
     <div class="nav-panel-head">
@@ -144,7 +143,7 @@ gtag('config', 'G-S6EWVGB5CL');
   <div class="wrap">
     <p class="kicker">RockLan One Radio Rotation</p>
     <h1>Complete Your <span class="accent">Rotation</span></h1>
-    <p class="lede">Your submission holds your place in the review queue. Once your rotation dates are confirmed, choose your package below and complete payment to lock your rotation in.</p>
+    <p class="lede">Your submission holds your place in the review queue. Once your rotation dates are confirmed, choose your package below to get started, and your secure Square payment link follows by email to lock your rotation in.</p>
   </div>
 </header>
 
@@ -153,9 +152,10 @@ gtag('config', 'G-S6EWVGB5CL');
     <h2 style="text-transform:uppercase;letter-spacing:.04em">Choose Your Rotation Package</h2>
     <p class="paynote">RockLan One Radio, tracked by Digital Radio Tracker and Mediabase.</p>
     <div class="setgrid">
-      <div class="setcard"><h3>Weekly Rotation</h3><p class="plays">5 to 10 plays per week</p><p class="price">$50</p><!-- Square link to create: RL1 Radio - Weekly Rotation, $50 --><a class="paybtn" href="https://square.link/u/ZNieFPr7" target="_blank" rel="noopener" data-square="50">Pay $50</a></div>
-      <div class="setcard"><h3>Weekly Rotation</h3><p class="plays">15 to 20 plays per week</p><p class="price">$90</p><!-- Square link to create: RL1 Radio - Weekly Rotation Plus, $90 --><a class="paybtn" href="https://square.link/u/MKWBcHCj" target="_blank" rel="noopener" data-square="90">Pay $90</a></div>
-      <div class="setcard"><h3>Monthly Rotation</h3><p class="plays">50 to 70 plays per month</p><p class="price">$275</p><!-- Square link to create: RL1 Radio - Monthly Rotation, $275 --><a class="paybtn" href="https://square.link/u/npQUfzvZ" target="_blank" rel="noopener" data-square="275">Pay $275</a></div>
+      <div class="setcard"><h3>Light Rotation</h3><p class="plays">5 to 10 spins per week</p><p class="price">$29.99/week</p><a class="paybtn" href="submit-your-music?plan=light#intakeForm">Get Light Rotation</a></div>
+      <div class="setcard"><h3>Medium Rotation</h3><p class="plays">10 to 15 spins per week</p><p class="price">$50/week</p><a class="paybtn" href="submit-your-music?plan=medium#intakeForm">Get Medium Rotation</a></div>
+      <div class="setcard"><h3>Power Rotation</h3><p class="plays">15 to 20 spins per week</p><p class="price">$90/week</p><a class="paybtn" href="submit-your-music?plan=power#intakeForm">Get Power Rotation</a></div>
+      <div class="setcard"><h3>Label Deal</h3><p class="plays">12 weeks of Power Rotation</p><p class="price">$1,000</p><a class="paybtn" href="submit-your-music?plan=label#intakeForm">Get The Label Deal</a></div>
     </div>
     <p class="paynote">Paying completes your rotation once your dates are confirmed. Our programming team confirms your rotation by email after payment.</p>
   </section>

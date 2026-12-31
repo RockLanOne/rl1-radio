@@ -39,8 +39,8 @@
   .brandlogo{display:block;width:auto;height:auto;max-height:76px;max-width:min(440px,58vw)}
   .brandstack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
   .footerlogo{display:block;width:min(320px,80vw);height:auto;margin:0 auto 16px}
-  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.brandstack .navcta{grid-column:1;grid-row:2;justify-self:start}.menu-btn{grid-column:2;grid-row:2;justify-self:start}}
-  .navcta{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  @media(max-width:760px){nav .wrap{grid-template-columns:max-content max-content minmax(0,1fr);align-items:center}.brandstack{display:contents}.brand{grid-column:1/-1;grid-row:1;justify-self:start}.brandlogo{width:80vw;max-width:80vw;height:auto;max-height:none}.nav-actions{grid-column:2/-1;grid-row:2;justify-self:end}.menu-btn{justify-self:start}}
+  .nav-actions{display:flex;gap:10px;align-items:center;justify-self:end;align-self:center}
   .nbtn{display:inline-block;padding:9px 16px;border-radius:8px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
   .nbtn.solid{background:var(--accent);color:#fff}
   .brand span{color:var(--accent)}
@@ -102,7 +102,6 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
   <div class="wrap">
     <div class="brandstack">
       <a class="brand" href="index.html"><img class="brandlogo" src="img/rocklan-one-radio-logo-wide.png" alt="RockLan One Radio" width="2564" height="444"></a>
-      <div class="navcta"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a></div>
     </div>
     <div class="navlinks" id="navlinks">
       <a href="index.html#listen">RL1 Radio</a>
@@ -112,7 +111,7 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
       <a href="submit-your-music.html">Get Your Music Played</a>
       <a href="more-details.html">More Details</a>
       <a href="contact.html">Contact Us</a>
-    </div><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button>
+    </div><div class="nav-actions"><a class="nbtn solid rl1-show-listen" href="index.html#listen">Listen Live</a><button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="navlinks">Menu</button></div>
   </div>
 </nav>
 
@@ -145,9 +144,10 @@ nav .navlinks.open{display:flex;flex-direction:column;flex-wrap:nowrap;align-ite
     </div>
     <p class="sect">Song Registration <span class="req">*</span></p>
     <div class="rates">
-      <label class="rate"><input type="radio" name="Song Registration" value="$50 - Weekly Rotation - (5-10 Plays Per Week)" required><span><b>$50, Weekly Rotation</b><br>5-10 plays per week on RockLan One Radio.</span></label>
-      <label class="rate"><input type="radio" name="Song Registration" value="$90 - Weekly Rotation - (15-20 Plays Per Week)"><span><b>$90, Weekly Rotation</b><br>15-20 plays per week on RockLan One Radio.</span></label>
-      <label class="rate"><input type="radio" name="Song Registration" value="$275 - Monthly Rotation Rate - (50-70 Plays per Month)"><span><b>$275, Monthly Rotation Rate</b><br>50-70 plays per month on RockLan One Radio.</span></label>
+      <label class="rate"><input type="radio" id="plan-light" name="Song Registration" value="$29.99/week - Light Rotation - (5-10 Spins Per Week)" required><span><b>$29.99/week, Light Rotation</b><br>5-10 spins per week on RockLan One Radio. Cancel anytime.</span></label>
+      <label class="rate"><input type="radio" id="plan-medium" name="Song Registration" value="$50/week - Medium Rotation - (10-15 Spins Per Week)"><span><b>$50/week, Medium Rotation</b><br>10-15 spins per week on RockLan One Radio. Cancel anytime.</span></label>
+      <label class="rate"><input type="radio" id="plan-power" name="Song Registration" value="$90/week - Power Rotation - (15-20 Spins Per Week)"><span><b>$90/week, Power Rotation</b><br>15-20 spins per week on RockLan One Radio. Cancel anytime.</span></label>
+      <label class="rate"><input type="radio" id="plan-label" name="Song Registration" value="$1,000 - Label Deal - (12 Weeks of Power Rotation)"><span><b>$1,000, Label Deal</b><br>12 weeks of Power Rotation on RockLan One Radio.</span></label>
     </div>
     <div class="grid" style="margin-top:16px">
       <div class="field full"><label for="f-hear">How Did You Hear About RockLan One Radio? <span class="req">*</span></label><input type="text" id="f-hear" name="How Did You Hear About RockLan One Radio" required></div>
