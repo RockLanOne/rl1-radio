@@ -118,6 +118,27 @@ gtag('config', 'G-S6EWVGB5CL');
 }
 </style>
 <style>.nav-panel{background:#141416}</style>
+
+<style>
+  .formwrap{max-width:860px;margin:0 auto}
+  form.intake{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:28px;margin:26px 0 10px;text-align:left}
+  form.intake .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+  form.intake label{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  form.intake input[type=text],form.intake input[type=email],form.intake input[type=tel],form.intake input[type=url],form.intake textarea{background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:11px 12px;font-family:inherit;font-size:1rem;width:100%}
+  form.intake textarea{min-height:104px;resize:vertical}
+  form.intake input:focus,form.intake textarea:focus{outline:2px solid var(--accent);outline-offset:0}
+  form.intake .pkgopt{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:10px;text-transform:none;letter-spacing:0;font-size:1rem;color:var(--text)}
+  form.intake .pkgopt input{width:auto;flex:none}
+  form.intake .btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 34px;border:none;border-radius:6px;letter-spacing:.12em;text-transform:uppercase;font-size:.9rem;cursor:pointer;font-family:inherit;width:100%;margin-top:6px}
+  form.intake .btn:hover{background:var(--accent2)}
+  form.intake .btn[disabled]{opacity:.6;cursor:wait}
+  .formStatus{display:none;border-radius:6px;padding:16px;margin-top:18px;text-align:center}
+  .formStatus.ok{display:block;background:#12260f;color:#b9f29b;border:1px solid #2c5b1e}
+  .formStatus.err{display:block;background:#2b0f13;color:#ffb3ba;border:1px solid #6e1420}
+  h2.formhead{font-size:clamp(1.5rem,4vw,2.1rem);text-transform:uppercase;letter-spacing:.02em;text-align:center}
+  h2.formhead .accent{color:var(--accent)}
+  .formsub{color:var(--muted);text-align:center;max-width:640px;margin:10px auto 0}
+</style>
 </head>
 <body>
 <nav>
@@ -156,8 +177,8 @@ gtag('config', 'G-S6EWVGB5CL');
     <h2 style="text-transform:uppercase;letter-spacing:.04em">Choose Your Sponsorship</h2>
     <p class="paynote">RockLan One Radio, tracked by Digital Radio Tracker and Mediabase.</p>
     <div class="setgrid">
-      <div class="setcard"><h3>Show Sponsorship</h3><p class="plays">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p><ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul><p class="price">$499/week</p><a class="paybtn" href="sponsor-apply?plan=show">Fill Out The Sponsor Form</a><br><a class="paybtn alt" href="https://square.link/u/2pb79yGf" target="_blank" rel="noopener">Pay $499/Week</a></div>
-      <div class="setcard"><h3>Station Presenting Sponsor</h3><p class="plays">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p><ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: Priority Playlist Top 10</li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul><p class="price">$1,499/month</p><a class="paybtn" href="sponsor-apply?plan=presenting">Fill Out The Sponsor Form</a><br><a class="paybtn alt" href="https://square.link/u/ImAXvZKd" target="_blank" rel="noopener">Pay $1,499/Month</a></div>
+      <div class="setcard"><h3>Show Sponsorship</h3><p class="plays">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p><ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul><p class="price">$499/week</p><a class="paybtn" href="#sponsorForm" data-sponsor="show">Fill Out The Sponsor Form</a><br><a class="paybtn alt" href="https://square.link/u/2pb79yGf" target="_blank" rel="noopener">Pay $499/Week</a></div>
+      <div class="setcard"><h3>Station Presenting Sponsor</h3><p class="plays">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p><ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: Priority Playlist Top 10</li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul><p class="price">$1,499/month</p><a class="paybtn" href="#sponsorForm" data-sponsor="presenting">Fill Out The Sponsor Form</a><br><a class="paybtn alt" href="https://square.link/u/ImAXvZKd" target="_blank" rel="noopener">Pay $1,499/Month</a></div>
     </div>
     <p class="paynote">Questions before you commit? <a href="contact" style="color:var(--accent2)">Contact the station</a> and we will walk you through placement.</p>
   </section>
@@ -166,6 +187,36 @@ gtag('config', 'G-S6EWVGB5CL');
     <p class="paynote">Airplay is tracked by Digital Radio Tracker and Mediabase, and sponsors receive placement across the station's broadcasts, show pages, and social features for the full term paid.</p>
   </section>
 </main>
+
+
+<section class="section" id="sponsorForm">
+  <div class="wrap">
+    <h2 class="formhead">Sponsor <span class="accent">Intake Form</span></h2>
+    <p class="formsub">Tell us about your brand and the package you want. Our team will reply with placement details and your secure payment link.</p>
+    <div class="formwrap">
+    <form id="sponsorIntake" class="intake">
+      <div class="field"><label for="sp-brand">Brand or Company Name *</label><input id="sp-brand" name="Brand or Company Name" type="text" required placeholder="Your brand or company"></div>
+      <div class="field"><label for="sp-contact">Contact Name *</label><input id="sp-contact" name="Contact Name" type="text" required placeholder="Your full name"></div>
+      <div class="field"><label for="sp-email">Email *</label><input id="sp-email" name="Email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="sp-phone">Phone *</label><input id="sp-phone" name="Phone" type="tel" required placeholder="(404) 555-0123"></div>
+      <div class="field"><label for="sp-web">Website</label><input id="sp-web" name="Website" type="url" placeholder="https://"></div>
+      <div class="field"><label>Sponsorship Package *</label>
+        <label class="pkgopt"><input type="radio" name="Sponsorship Package" value="Show Sponsorship - $499/week" data-short="Show Sponsorship" required checked><span><b>Show Sponsorship</b>, $499/week</span></label>
+        <label class="pkgopt"><input type="radio" name="Sponsorship Package" value="Station Presenting Sponsor - $1,499/month" data-short="Station Presenting Sponsor"><span><b>Station Presenting Sponsor</b>, $1,499/month</span></label>
+      </div>
+      <div class="field"><label for="sp-show">Show You Want To Sponsor</label><input id="sp-show" name="Show To Sponsor" type="text" placeholder="Priority Playlist, or another show"></div>
+      <div class="field"><label for="sp-msg">Your Brand Message *</label><textarea id="sp-msg" name="Brand Message" required placeholder="Tell us about your brand and what you want listeners to hear"></textarea></div>
+      <div class="field"><label for="sp-logo">Logo or Brand Asset Link</label><input id="sp-logo" name="Logo or Brand Asset Link" type="url" placeholder="https://"></div>
+      <div class="field"><label for="sp-start">Preferred Start Date</label><input id="sp-start" name="Preferred Start Date" type="text" placeholder="As soon as possible, or a date"></div>
+      <div class="field"><label for="sp-hear">How Did You Hear About RockLan One Radio?</label><input id="sp-hear" name="How Did You Hear" type="text"></div>
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM"></div>
+      <button class="btn submit" type="submit">Submit Sponsorship Application</button>
+      <div class="formStatus" role="status"></div>
+    </form>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -529,6 +580,62 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
 <script src="nav-persist.js"></script>
 <script>
 (function(){if(window.__rlNavPanel)return;window.__rlNavPanel=true;function panel(){return document.getElementById('nav-panel');}function btn(){return document.getElementById('menu-btn');}function isOpen(){var p=panel();return !!(p&&p.classList.contains('open'));}function openNav(){var p=panel(),b=btn();if(!p||!b)return;p.classList.add('open');p.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');}function closeNav(f){var p=panel(),b=btn();if(!p||!b)return;p.classList.remove('open');p.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');if(f){b.focus();}}document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('#menu-btn')){if(isOpen()){closeNav(false);}else{openNav();}return;}if(t.closest('#nav-close')){closeNav(true);return;}var p=panel();if(p&&p.contains(t)){if(t.closest('a')){closeNav(false);}return;}if(isOpen()){closeNav(false);}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){closeNav(true);}});})();
+</script>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+document.addEventListener('click', function (e) {
+  var link = e.target.closest ? e.target.closest('[data-sponsor]') : null;
+  if (!link) return;
+  var idx = link.getAttribute('data-sponsor') === 'presenting' ? 1 : 0;
+  var radios = document.querySelectorAll('[name="Sponsorship Package"]');
+  if (radios[idx]) { radios[idx].checked = true; }
+});
+(function () {
+  var p = new URLSearchParams(location.search).get('plan');
+  if (!p) return;
+  var idx = p === 'presenting' ? 1 : 0;
+  var radios = document.querySelectorAll('[name="Sponsorship Package"]');
+  if (radios[idx]) { radios[idx].checked = true; }
+})();
+</script>
+<script>
+(function () {
+  var ENDPOINT = 'https://rocklan-forms.rocklanone.workers.dev/';
+  document.querySelectorAll('form.intake').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = form.querySelector('.formStatus');
+      function show(kind, msg) { status.className = 'formStatus ' + kind; status.textContent = msg; }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form.querySelector('[name="_honey"]').value) { return; }
+      var tokenEl = form.querySelector('input[name="cf-turnstile-response"]');
+      if (!tokenEl || !tokenEl.value) { show('err', 'Please complete the verification check above, then submit again.'); return; }
+      var pkgEl = form.querySelector('[name="Sponsorship Package"]:checked');
+      var pkg = pkgEl ? (pkgEl.getAttribute('data-short') || pkgEl.value) : '';
+      var brandVal = (form.querySelector('[name="Brand or Company Name"]') || {}).value || '';
+      var fd = new FormData(form);
+      fd.append('_subject', 'RL1 Radio Sponsorship Application - ' + pkg + ' - ' + brandVal);
+      fd.append('_template', 'table');
+      fd.append('_captcha', 'false');
+      var btn = form.querySelector('button.submit');
+      btn.disabled = true;
+      show('ok', 'Sending your application...');
+      fetch(ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          if (j && (j.success === 'true' || j.success === true)) {
+            show('ok', 'Application received. Thank you for sponsoring RockLan One Radio. Our team will reply with placement details and your secure payment link.');
+            form.reset();
+          } else {
+            show('err', 'Something went wrong sending your application. Please try again.');
+          }
+        })
+        .catch(function () { show('err', 'Something went wrong sending your application. Please try again.'); })
+        .finally(function () { btn.disabled = false; });
+    });
+  });
+})();
 </script>
 </body>
 </html>
