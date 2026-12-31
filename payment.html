@@ -472,7 +472,18 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
     }
     var cards = document.querySelectorAll('[data-rl1-show]');
     for (var j = 0; j < cards.length; j++) {
-      cards[j].classList.toggle('rl1s-on', cards[j].getAttribute('data-rl1-show') === name);
+      var onCard = cards[j].getAttribute('data-rl1-show') === name;
+      cards[j].classList.toggle('rl1s-on', onCard);
+      var art = cards[j].querySelector('.rl1s-art');
+      var badge = art ? art.querySelector('.rl1s-onair') : null;
+      if (onCard && art && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'rl1s-onair';
+        badge.innerHTML = '<span class="rl1s-dot"></span>On Air Now';
+        art.appendChild(badge);
+      } else if (!onCard && badge) {
+        badge.parentNode.removeChild(badge);
+      }
     }
   }
   refreshShow();
