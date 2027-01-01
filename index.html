@@ -184,7 +184,6 @@ gtag('config', 'G-S6EWVGB5CL');
 </style>
 <style>.nav-panel{background:#141416}.nav-secondary{border-top:1px solid var(--border);padding:12px 18px 14px}.ns-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}.ns-links{margin:0;font-size:.92rem;color:var(--muted)}.ns-links a{color:var(--text);text-decoration:none}.ns-links a:hover{color:var(--accent2)}</style>
 <style>
-header.hero{background:#000000}
 #listen{background:#1c1c1e}
 #about{background:#000000}
 #top10{background:#1c1c1e}
@@ -226,12 +225,6 @@ header.hero{background:#000000}
     </div>
   </div>
 </nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="heroimg"><img src="img/rocklan-one-radio-hero-banner.webp" alt="RockLan One Radio promotional banner with a professional radio studio, microphone, mixing console, and headphones" width="1600" height="746" loading="lazy" decoding="async"></div>
-  </div>
-</header>
 
 <style>
 /* RockLan One All Access Pass section (staged Dec 21, 2026) */
@@ -561,7 +554,7 @@ document.getElementById('rl1SignupForm').addEventListener('submit', function (e)
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <section class="followband">
-  <div class="wrap" style="text-align:center;padding:26px 0 6px">
+  <div class="wrap" style="text-align:center">
   <h2>Follow <span class="accent">RL1 Radio</span></h2>
   <p style="color:var(--muted);max-width:560px;margin:0 auto 18px">New music, show clips, and station announcements, where you already are.</p>
   <p style="margin:0">
@@ -1046,5 +1039,8 @@ document.getElementById('rl1SignupForm').addEventListener('submit', function (e)
 <script>
 (function(){if(window.__rlNavPanel)return;window.__rlNavPanel=true;function panel(){return document.getElementById('nav-panel');}function btn(){return document.getElementById('menu-btn');}function isOpen(){var p=panel();return !!(p&&p.classList.contains('open'));}function openNav(){var p=panel(),b=btn();if(!p||!b)return;p.classList.add('open');p.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');}function closeNav(f){var p=panel(),b=btn();if(!p||!b)return;p.classList.remove('open');p.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');if(f){b.focus();}}document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;if(t.closest('#menu-btn')){if(isOpen()){closeNav(false);}else{openNav();}return;}if(t.closest('#nav-close')){closeNav(true);return;}var p=panel();if(p&&p.contains(t)){if(t.closest('a')){closeNav(false);}return;}if(isOpen()){closeNav(false);}});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&isOpen()){closeNav(true);}});})();
 </script>
+<style>
+#listen,#about,#top10,#shows,#np-home,#gymp-home,#app,.aa-section,.rl1su,.followband,.rl1proof{padding-top:14px;padding-bottom:14px}
+</style>
 </body>
 </html>
