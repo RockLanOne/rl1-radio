@@ -182,7 +182,7 @@ gtag('config', 'G-S6EWVGB5CL');
 .nav-panel{left:0;right:0;width:auto;max-width:none;top:100%;border-left:none;border-right:none;border-radius:0 0 14px 14px}
 }
 </style>
-<style>.nav-panel{background:#141416}</style>
+<style>.nav-panel{background:#141416}.nav-secondary{border-top:1px solid var(--border);padding:12px 18px 14px}.ns-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}.ns-links{margin:0;font-size:.92rem;color:var(--muted)}.ns-links a{color:var(--text);text-decoration:none}.ns-links a:hover{color:var(--accent2)}</style>
 </head>
 <body>
 
@@ -199,22 +199,23 @@ gtag('config', 'G-S6EWVGB5CL');
       <button class="nav-panel-close" type="button" id="nav-close">Close</button>
     </div>
     <ul class="nav-list">
-        <li><a href="./"><span class="num">01</span>RL1 Radio</a></li>
-        <li><a href="schedule"><span class="num">02</span>Schedule</a></li>
+        <li><a href="./"><span class="num">01</span>Home</a></li>
+        <li><a href="schedule"><span class="num">02</span>Radio Schedule</a></li>
         <li><a href="now-playing"><span class="num">03</span>In Rotation</a></li>
-        <li><a href="submit-your-music"><span class="num">04</span>Get Your Music Played</a></li>
-        <li><a href="more-details"><span class="num">05</span>About Us</a></li>
-        <li><a href="careers"><span class="num">06</span>Careers</a></li>
+        <li><a href="top-10"><span class="num">04</span>Top 10</a></li>
+        <li><a href="submit-your-music"><span class="num">05</span>Submit Your Music</a></li>
+        <li><a href="sponsorships"><span class="num">06</span>Sponsorships</a></li>
+        <li><a href="more-details"><span class="num">07</span>About Us</a></li>
     </ul>
+    <div class="nav-secondary">
+      <span class="ns-label">Secondary navigation</span>
+      <p class="ns-links"><a href="careers">Careers</a> &middot; <a href="contact">Contact</a> &middot; <a href="all-access">All Access Pass</a> &middot; <a href="privacy">Privacy Policy</a></p>
+    </div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <img class="badgemark" src="img/rocklan-one-radio-rl1-logo.webp" alt="RockLan One Radio, RL1 Radio logo" width="640" height="640" loading="lazy" decoding="async">
-    <div class="kicker">RL1 Radio · Broadcasting 24/7</div>
-    <h1>RockLan One Radio</h1>
-    <p class="lede">An independent Hip-Hop and R&amp;B radio platform built to spotlight emerging artists, deliver chart driven programming, and lead the conversations shaping the future of music.</p>
     <div class="heroimg"><img src="img/rocklan-one-radio-hero-banner.webp" alt="RockLan One Radio promotional banner with a professional radio studio, microphone, mixing console, and headphones" width="1600" height="746" loading="lazy" decoding="async"></div>
   </div>
 </header>
@@ -277,6 +278,33 @@ gtag('config', 'G-S6EWVGB5CL');
         <p style="color:var(--muted);margin-top:14px">RockLan One Radio also serves as a trusted source for music industry interviews, cultural commentary, and in depth discussions with artists, executives, and tastemakers. Positioned as The Foundation Of The New Industry, RL1 Radio connects sound, culture, and conversation into one powerful media ecosystem.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="text-align:center">
+    <p class="kicker">Priority Playlist Top 10</p>
+    <h2>This Week's <span class="accent">Number 1</span></h2>
+    <p class="section-lede" style="margin-left:auto;margin-right:auto">Quisha, "Boo Hoo", 42 verified spins in the week of December 21 to 27, 2026. See the full chart, ranked by verified spins on RL1 Radio.</p>
+    <a class="nbtn solid" href="top-10">See The Top 10</a>
+  </div>
+</section>
+
+<style>
+.rl1proof{padding:10px 0 4px}
+.rl1proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1080px;margin:0 auto}
+.rl1proof-stat{background:#101014;border:1px solid #26262e;border-radius:10px;padding:18px 12px;text-align:center}
+.rl1proof-num{display:block;font-size:1.55rem;font-weight:800;color:#f2f2f2;line-height:1.1}
+.rl1proof-num em{font-style:normal;color:#d21f3c}
+.rl1proof-lab{display:block;margin-top:6px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9a958c}
+@media(max-width:760px){.rl1proof-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="rl1proof wrap" aria-label="Station statistics">
+  <div class="rl1proof-grid">
+    <div class="rl1proof-stat"><span class="rl1proof-num">19,621</span><span class="rl1proof-lab">Total listeners</span></div>
+    <div class="rl1proof-stat"><span class="rl1proof-num">2,183</span><span class="rl1proof-lab">Unique listeners</span></div>
+    <div class="rl1proof-stat"><span class="rl1proof-num">4,069</span><span class="rl1proof-lab">Fans on the station email list</span></div>
+    <div class="rl1proof-stat"><span class="rl1proof-num">24<em>/</em>7</span><span class="rl1proof-lab">Broadcasting every day</span></div>
   </div>
 </section>
 
@@ -465,12 +493,6 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
 .rl1su-follow{margin:18px 0 0;color:var(--muted);font-size:.9rem}
 .rl1su-follow a{color:var(--accent2);text-decoration:none;margin:0 7px}
 </style>
-<section class="wrap" style="padding:52px 0 4px;text-align:center">
-  <p class="kicker">Priority Playlist Top 10</p>
-  <h2>This Week's <span class="accent">Number 1</span></h2>
-  <p style="color:var(--muted);max-width:560px;margin:10px auto 18px">Quisha, "Boo Hoo", 42 verified spins in the week of December 21 to 27, 2026. See the full chart, ranked by verified spins on RL1 Radio.</p>
-  <a class="nbtn solid" href="top-10">See The Top 10</a>
-</section>
 
 <section class="rl1su" id="join-the-list">
   <div class="wrap">
@@ -488,7 +510,6 @@ var ml_account = ml('accounts', '3554555', 'w2t9d0k7z2', 'load');
         <div class="rl1su-status" id="rl1SignupStatus" role="status"></div>
         <p class="rl1su-consent">By signing up you agree to receive email from RockLan One Radio. Unsubscribe anytime.</p>
       </form>
-      <p class="rl1su-follow">Follow the station: <a href="https://www.instagram.com/rl1radio" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/101716861534889" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/RL1Radio" target="_blank" rel="noopener">X</a><a href="https://discord.gg/GvCDJ2sV" target="_blank" rel="noopener">Discord</a></p>
     </div>
   </div>
 </section>
@@ -525,6 +546,14 @@ document.getElementById('rl1SignupForm').addEventListener('submit', function (e)
 });
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<section class="wrap" style="text-align:center;padding:26px 0 6px">
+  <h2>Follow <span class="accent">RL1 Radio</span></h2>
+  <p style="color:var(--muted);max-width:560px;margin:0 auto 18px">New music, show clips, and station announcements, where you already are.</p>
+  <p style="margin:0">
+    <a class="nbtn solid" href="https://www.instagram.com/rl1radio" target="_blank" rel="noopener" style="margin:4px 5px">Instagram</a><a class="nbtn solid" href="https://www.facebook.com/101716861534889" target="_blank" rel="noopener" style="margin:4px 5px">Facebook</a><a class="nbtn solid" href="https://x.com/RL1Radio" target="_blank" rel="noopener" style="margin:4px 5px">X</a><a class="nbtn solid" href="https://discord.gg/GvCDJ2sV" target="_blank" rel="noopener" style="margin:4px 5px">Discord</a>
+  </p>
+</section>
 
 <footer>
   <div class="wrap">

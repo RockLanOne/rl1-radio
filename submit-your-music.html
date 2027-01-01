@@ -122,7 +122,7 @@ gtag('config', 'G-S6EWVGB5CL');
 .nav-panel{left:0;right:0;width:auto;max-width:none;top:100%;border-left:none;border-right:none;border-radius:0 0 14px 14px}
 }
 </style>
-<style>.nav-panel{background:#141416}</style>
+<style>.nav-panel{background:#141416}.nav-secondary{border-top:1px solid var(--border);padding:12px 18px 14px}.ns-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}.ns-links{margin:0;font-size:.92rem;color:var(--muted)}.ns-links a{color:var(--text);text-decoration:none}.ns-links a:hover{color:var(--accent2)}</style>
 </head>
 <body>
 <nav>
@@ -138,13 +138,18 @@ gtag('config', 'G-S6EWVGB5CL');
       <button class="nav-panel-close" type="button" id="nav-close">Close</button>
     </div>
     <ul class="nav-list">
-        <li><a href="./"><span class="num">01</span>RL1 Radio</a></li>
-        <li><a href="schedule"><span class="num">02</span>Schedule</a></li>
+        <li><a href="./"><span class="num">01</span>Home</a></li>
+        <li><a href="schedule"><span class="num">02</span>Radio Schedule</a></li>
         <li><a href="now-playing"><span class="num">03</span>In Rotation</a></li>
-        <li><a href="submit-your-music"><span class="num">04</span>Get Your Music Played</a></li>
-        <li><a href="more-details"><span class="num">05</span>About Us</a></li>
-        <li><a href="careers"><span class="num">06</span>Careers</a></li>
+        <li><a href="top-10"><span class="num">04</span>Top 10</a></li>
+        <li><a href="submit-your-music"><span class="num">05</span>Submit Your Music</a></li>
+        <li><a href="sponsorships"><span class="num">06</span>Sponsorships</a></li>
+        <li><a href="more-details"><span class="num">07</span>About Us</a></li>
     </ul>
+    <div class="nav-secondary">
+      <span class="ns-label">Secondary navigation</span>
+      <p class="ns-links"><a href="careers">Careers</a> &middot; <a href="contact">Contact</a> &middot; <a href="all-access">All Access Pass</a> &middot; <a href="privacy">Privacy Policy</a></p>
+    </div>
   </div>
 </nav>
 
@@ -201,10 +206,10 @@ gtag('config', 'G-S6EWVGB5CL');
 </style>
 <section class="rl1proof wrap" aria-label="Station proof">
   <div class="rl1proof-grid">
+    <div class="rl1proof-stat"><span class="rl1proof-num">19,621</span><span class="rl1proof-lab">Total listeners</span></div>
+    <div class="rl1proof-stat"><span class="rl1proof-num">2,183</span><span class="rl1proof-lab">Unique listeners</span></div>
     <div class="rl1proof-stat"><span class="rl1proof-num">4,069</span><span class="rl1proof-lab">Fans on the station email list</span></div>
     <div class="rl1proof-stat"><span class="rl1proof-num">24<em>/</em>7</span><span class="rl1proof-lab">Broadcasting every day</span></div>
-    <div class="rl1proof-stat"><span class="rl1proof-num">2</span><span class="rl1proof-lab">Tracking services on every spin, Digital Radio Tracker and Mediabase</span></div>
-    <div class="rl1proof-stat"><span class="rl1proof-num">Every plan</span><span class="rl1proof-lab">Includes a Verified Airplay Card and spin report</span></div>
   </div>
 </section>
 <main class="wrap">
@@ -245,100 +250,10 @@ gtag('config', 'G-S6EWVGB5CL');
   </form>
 </main>
 
-<section class="wrap">
-  <div class="secthead"><p class="kicker">Sponsorships</p><h2>Sponsor The <span class="accent">Station</span></h2></div>
-  <div class="plans">
-    <div class="plan">
-      <h3>Show Sponsorship</h3>
-      <p class="spins">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p>
-      <p class="price">$499 <span class="per">/week</span></p>
-      <ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul>
-      <a class="planbtn" href="sponsorships">Sponsor A Show</a>
-    </div>
-    <div class="plan">
-      <h3>Station Presenting Sponsor</h3>
-      <p class="spins">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p>
-      <p class="price">$1,499 <span class="per">/month</span></p>
-      <ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: Priority Playlist Top 10</li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul>
-      <a class="planbtn" href="sponsorships">Become The Presenting Sponsor</a>
-    </div>
-  </div>
-</section>
 
 <section class="wrap" style="text-align:center;padding:6px 20px 26px">
   <p style="color:var(--muted)">Already submitted your music? <a href="payment">Complete your rotation payment</a>.</p>
 </section>
-
-<style>
-.rl1su{padding:56px 0 8px}
-.rl1su-card{background:#101014;border:1px solid #26262e;border-top:3px solid #d21f3c;border-radius:14px;padding:28px 24px;max-width:680px;margin:0 auto;text-align:center}
-.rl1su-card h2{margin-bottom:6px}
-.rl1su-pitch{color:var(--muted);margin:0 auto 18px;max-width:520px}
-.rl1su-fields{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.rl1su-fields input{background:#1a1a1e;border:1px solid #33333c;color:var(--text);border-radius:8px;padding:13px 14px;font-size:.95rem;font-family:inherit;flex:1 1 200px;min-width:0}
-.rl1su-fields input::placeholder{color:#8a7f72}
-.rl1su-btn{background:#c8102e;color:#fff;border:none;border-radius:8px;padding:13px 28px;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;font-family:inherit}
-.rl1su-btn:disabled{opacity:.6;cursor:wait}
-.rl1su-consent{color:#8a7f72;font-size:.78rem;margin:14px auto 0;max-width:480px}
-.rl1su-status{display:none;margin:14px auto 0;max-width:520px;padding:12px 14px;border-radius:8px;font-size:.92rem}
-.rl1su-status.ok{display:block;background:#12260f;border:1px solid #2e5b1e;color:#cde6c0}
-.rl1su-status.err{display:block;background:#2b0f13;border:1px solid #6e1423;color:#f3c2c8}
-.rl1su .cf-turnstile{display:flex;justify-content:center;margin:14px 0 2px}
-.rl1su-follow{margin:18px 0 0;color:var(--muted);font-size:.9rem}
-.rl1su-follow a{color:var(--accent2);text-decoration:none;margin:0 7px}
-</style>
-<section class="rl1su" id="join-the-list">
-  <div class="wrap">
-    <div class="rl1su-card">
-      <h2>Join The <span class="accent">RL1</span> List</h2>
-      <p class="rl1su-pitch">New music first, rotation openings, and SoundStage dates, straight to your inbox.</p>
-      <form id="rl1SignupForm" novalidate>
-        <div class="rl1su-fields">
-          <input type="text" id="su-name" name="First Name" placeholder="First name (optional)" autocomplete="given-name">
-          <input type="email" id="su-email" name="Email" placeholder="Email address" required autocomplete="email">
-        </div>
-        <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGmgC8GQ9H78-NOM"></div>
-        <button class="rl1su-btn" type="submit" id="rl1SignupBtn">Join The List</button>
-        <div class="rl1su-status" id="rl1SignupStatus" role="status"></div>
-        <p class="rl1su-consent">By signing up you agree to receive email from RockLan One Radio. Unsubscribe anytime.</p>
-      </form>
-      <p class="rl1su-follow">Follow the station: <a href="https://www.instagram.com/rl1radio" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/101716861534889" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/RL1Radio" target="_blank" rel="noopener">X</a><a href="https://discord.gg/GvCDJ2sV" target="_blank" rel="noopener">Discord</a></p>
-    </div>
-  </div>
-</section>
-<script>
-document.getElementById('rl1SignupForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var form = e.target;
-  var status = document.getElementById('rl1SignupStatus');
-  var btn = document.getElementById('rl1SignupBtn');
-  if (!form.checkValidity()) { form.reportValidity(); return; }
-  if (form.querySelector('[name="_honey"]').value) { return; }
-  var fd = new FormData();
-  new FormData(form).forEach(function (v, k) { if (k !== '_honey') fd.append(k, v); });
-  fd.append('_subject', 'RL1 Radio Email Signup');
-  fd.append('_template', 'table');
-  btn.disabled = true; btn.textContent = 'Joining...';
-  status.className = 'rl1su-status'; status.style.display = 'none';
-  fetch('https://rocklan-forms.rocklanone.workers.dev/', {
-    method: 'POST', body: fd, headers: { 'Accept': 'application/json' }
-  }).then(function (r) {
-    if (!r.ok) { throw new Error('send failed'); }
-    return r.json();
-  }).then(function (j) {
-    if (String(j.success) !== 'true') { throw new Error('send failed'); }
-    status.className = 'rl1su-status ok'; status.style.display = 'block';
-    status.textContent = 'You are on the list. Watch your inbox for new music, rotation openings, and SoundStage dates.';
-    form.reset();
-  }).catch(function () {
-    status.className = 'rl1su-status err'; status.style.display = 'block';
-    status.textContent = 'Something went wrong signing you up. Please try again, or email Info@RL1Radio.com.';
-  }).finally(function () {
-    btn.disabled = false; btn.textContent = 'Join The List';
-  });
-});
-</script>
 
 <footer>
   <div class="wrap">
