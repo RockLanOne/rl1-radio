@@ -182,8 +182,8 @@ gtag('config', 'G-S6EWVGB5CL');
     <h2 style="text-transform:uppercase;letter-spacing:.04em">Choose Your Sponsorship</h2>
     <p class="paynote">RockLan One Radio, tracked by Digital Radio Tracker and Mediabase.</p>
     <div class="setgrid">
-      <div class="setcard"><h3>Show Sponsorship</h3><p class="plays">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p><ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul><p class="price">$499/week</p></div>
-      <div class="setcard"><h3>Station Presenting Sponsor</h3><p class="plays">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p><ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: <a href="top-10">Priority Playlist Top 10</a></li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul><p class="price">$1,499/month</p></div>
+      <div class="setcard"><h3>Show Sponsorship</h3><p class="plays">Your brand introduced at the top and bottom of every broadcast. Highest-trust format in radio.</p><ul><li>Priority Playlist presented by [Brand]. Opening + closing mention every show</li><li>Logo on show page and social posts</li><li>Host verbal endorsement</li><li>5 Free Mediabase spins included</li></ul><p class="price">$499/week</p><a class="btn" href="#sponsorForm" data-sponsor-pick="show">Apply for Show Sponsorship</a></div>
+      <div class="setcard"><h3>Station Presenting Sponsor</h3><p class="plays">&ldquo;RockLan One Radio presented by [your brand].&rdquo; Your name is tied to the entire station for a full month.</p><ul><li>Station name mention every broadcast</li><li>Event / Chart Sponsor: <a href="top-10">Priority Playlist Top 10</a></li><li>Weekly social features + homepage</li><li>20 Free Mediabase spins included</li></ul><p class="price">$1,499/month</p><a class="btn" href="#sponsorForm" data-sponsor-pick="presenting">Apply as Presenting Sponsor</a></div>
     </div>
     <p class="paynote">Questions before you commit? <a href="contact" style="color:var(--accent2)">Contact the station</a> and we will walk you through placement.</p>
   </section>
@@ -604,6 +604,17 @@ document.getElementById('intakeForm').addEventListener('submit', function (e) {
   var radios = document.querySelectorAll('[name="Sponsorship Package"]');
   if (radios[idx]) { radios[idx].checked = true; }
 })();
+</script>
+<script>
+document.addEventListener('click', function (e) {
+  var t = e.target && e.target.closest ? e.target.closest('[data-sponsor-pick]') : null;
+  if (!t) return;
+  var idx = t.getAttribute('data-sponsor-pick') === 'presenting' ? 1 : 0;
+  var radios = document.querySelectorAll('[name="Sponsorship Package"]');
+  if (radios[idx]) { radios[idx].checked = true; }
+  var formSec = document.getElementById('sponsorForm');
+  if (formSec) { e.preventDefault(); formSec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
 </script>
 <script>
 (function () {
